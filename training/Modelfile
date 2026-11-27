@@ -1,0 +1,12 @@
+# TEMPLATE FILE - do not use as is.
+# After training, Unsloth writes a file called "Modelfile" next to the .gguf file.
+# Open THAT file and make sure it looks like this (keep its TEMPLATE and stop lines):
+#
+#   FROM ./your-model-file.gguf
+#   TEMPLATE """ ...leave exactly what Unsloth wrote... """
+#   PARAMETER stop ...            (leave all stop lines)
+#   PARAMETER temperature 0.3
+#   PARAMETER num_ctx 4096
+#
+# Do NOT add a SYSTEM line. The app sends the rules itself.
+# Then run:   ollama create it-helpdesk -f Modelfile

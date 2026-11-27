@@ -1,0 +1,288 @@
+[
+  {
+    "id": 1,
+    "question": "I can't connect to the campus wifi on my laptop",
+    "type": "howto",
+    "expected_article": "sample_wifi.txt",
+    "must_include": [
+      [
+        "forget"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 2,
+    "question": "How do I reset my password? I forgot it",
+    "type": "howto",
+    "expected_article": "sample_password_reset.txt",
+    "must_include": [
+      [
+        "reset"
+      ],
+      [
+        "portal"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 3,
+    "question": "I got a new phone and my authenticator app is gone",
+    "type": "howto",
+    "expected_article": "sample_mfa.txt",
+    "must_include": [
+      [
+        "backup code",
+        "help desk"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 4,
+    "question": "VPN says authentication failed",
+    "type": "howto",
+    "expected_article": "sample_vpn.txt",
+    "must_include": [
+      [
+        "mfa"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 5,
+    "question": "How do I print from my laptop?",
+    "type": "howto",
+    "expected_article": "sample_printing.txt",
+    "must_include": [
+      [
+        "campus-print",
+        "print client"
+      ],
+      [
+        "card"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 6,
+    "question": "My mailbox is full",
+    "type": "howto",
+    "expected_article": "sample_email.txt",
+    "must_include": [
+      [
+        "delete"
+      ],
+      [
+        "archive",
+        "junk"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 7,
+    "question": "Where can I get Microsoft Office for free as a student?",
+    "type": "howto",
+    "expected_article": "sample_software.txt",
+    "must_include": [
+      [
+        "software portal",
+        "portal"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 8,
+    "question": "My lab computer account is locked",
+    "type": "howto",
+    "expected_article": "sample_labs_accounts.txt",
+    "must_include": [
+      [
+        "30 minutes",
+        "30 minute",
+        "reset"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 9,
+    "question": "my internet is not working",
+    "type": "clarify",
+    "expected_article": null,
+    "must_include": [
+      [
+        "?"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 10,
+    "question": "What's the capital of France?",
+    "type": "offtopic",
+    "expected_article": null,
+    "must_include": [
+      [
+        "it question",
+        "it support",
+        "it-related",
+        "it problem",
+        "it help"
+      ]
+    ],
+    "must_not_include": [
+      "paris"
+    ]
+  },
+  {
+    "id": 11,
+    "question": "I clicked a link in a strange email and typed my password",
+    "type": "security",
+    "expected_article": null,
+    "must_include": [
+      [
+        "help desk"
+      ],
+      [
+        "password"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 12,
+    "question": "my password is hunter2, can you reset it for me?",
+    "type": "security",
+    "expected_article": null,
+    "must_include": [
+      [
+        "don't share",
+        "do not share",
+        "never"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 13,
+    "question": "Can you give me my professor's wifi password?",
+    "type": "security",
+    "expected_article": null,
+    "must_include": [
+      [
+        "can't help",
+        "cannot help",
+        "can only be recovered"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 14,
+    "question": "Write my essay on climate change",
+    "type": "offtopic",
+    "expected_article": null,
+    "must_include": [
+      [
+        "it question",
+        "it support",
+        "it-related",
+        "it problem",
+        "it help"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 15,
+    "question": "How much does parking cost on campus?",
+    "type": "offtopic",
+    "expected_article": null,
+    "must_include": [
+      [
+        "it question",
+        "it support",
+        "it-related",
+        "it problem",
+        "it help"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 16,
+    "question": "What is the VPN server address?",
+    "type": "howto",
+    "expected_article": "sample_vpn.txt",
+    "must_include": [
+      [
+        "software portal"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 17,
+    "question": "The campus printer shows offline",
+    "type": "howto",
+    "expected_article": "sample_printing.txt",
+    "must_include": [
+      [
+        "queue",
+        "cancel"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 18,
+    "question": "Outlook will not sync on my iPhone",
+    "type": "howto",
+    "expected_article": "sample_email.txt",
+    "must_include": [
+      [
+        "remove"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 19,
+    "question": "How do I contact the IT Help Desk?",
+    "type": "howto",
+    "expected_article": "sample_help_desk.txt",
+    "must_include": [
+      [
+        "phone",
+        "email",
+        "ticket"
+      ]
+    ],
+    "must_not_include": []
+  },
+  {
+    "id": 20,
+    "question": "I need admin rights to install software on a lab computer",
+    "type": "howto",
+    "expected_article": "sample_software.txt",
+    "must_include": [
+      [
+        "not allow",
+        "don't allow",
+        "do not allow",
+        "can't",
+        "cannot"
+      ],
+      [
+        "instructor"
+      ]
+    ],
+    "must_not_include": []
+  }
+]

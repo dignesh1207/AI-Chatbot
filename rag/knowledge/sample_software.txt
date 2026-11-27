@@ -1,0 +1,10 @@
+# Software for students and staff
+Source: SAMPLE (example content, replace with your university's real article)
+
+Students and staff can install Microsoft Office and approved antivirus software for free. Sign in to the software portal with your university account, find the software, and follow the download steps. A licence is linked to your account, so you must stay signed in to keep it active.
+
+If an installation fails: restart your computer, make sure you have at least 10 GB of free disk space, and run the installer again as an administrator. Remove any older version first.
+
+Lab computers do not allow you to install software or get administrator rights. If you need a program for a course, ask your instructor, who can request it from the IT Help Desk.
+
+If Office says your licence has expired, sign out of Office and sign in again with your university email address.

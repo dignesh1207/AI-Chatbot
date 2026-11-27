@@ -1,0 +1,256 @@
+[
+  {
+    "tag": "wifi",
+    "articles": [
+      "sample_wifi.txt"
+    ],
+    "question": "my phone wont connect to campus wifi it keeps asking for password",
+    "answer": "Sorry you're stuck on the Wi-Fi. Let's try this:\n1. Open your Wi-Fi settings and choose \"Forget this network\" for CampusWiFi.\n2. Turn Wi-Fi off and on.\n3. Connect to CampusWiFi again and sign in with your university username only, not your full email address.\n4. If you changed your password recently, make sure it is updated on this device.\nIf it still fails, contact the IT Help Desk and tell them your device, where it happens and the exact error message."
+  },
+  {
+    "tag": "wifi",
+    "articles": [
+      "sample_wifi.txt"
+    ],
+    "question": "What's the difference between CampusWiFi and CampusGuest?",
+    "answer": "CampusWiFi is the secure network for students and staff. You sign in with your university username and password.\nCampusGuest is for visitors. It needs no university account, but it has limited access."
+  },
+  {
+    "tag": "wifi",
+    "articles": [
+      "sample_wifi.txt"
+    ],
+    "question": "I'm visiting the campus, can I use the wifi?",
+    "answer": "Yes. Visitors can use the CampusGuest network. You don't need a university account, but access is limited."
+  },
+  {
+    "tag": "password",
+    "articles": [
+      "sample_password_reset.txt"
+    ],
+    "question": "I forgot my password",
+    "answer": "No problem, you can reset it yourself:\n1. Go to the account portal and choose \"Forgot password\".\n2. Enter your username.\n3. Confirm your identity with your MFA method or recovery email.\n4. Choose a new password of at least 12 characters.\nIt can take up to 15 minutes before the new password works everywhere. If you can't confirm your identity, contact the IT Help Desk."
+  },
+  {
+    "tag": "password",
+    "articles": [
+      "sample_password_reset.txt",
+      "sample_wifi.txt"
+    ],
+    "question": "I reset my password but the wifi still says wrong password",
+    "answer": "That's common after a reset. Try this:\n1. Wait up to 15 minutes, because the new password can take a while to work on every service.\n2. On your device, choose \"Forget this network\" for CampusWiFi.\n3. Connect again and enter the new password.\n4. Update the password on all your other devices too.\nIf it still fails, contact the IT Help Desk and tell them your device, where it happens and the exact error message."
+  },
+  {
+    "tag": "password",
+    "articles": [
+      "sample_password_reset.txt"
+    ],
+    "question": "i dont have my phone or recovery email so i cant reset my password",
+    "answer": "Thanks for explaining. Without those, the IT Help Desk needs to help you.\n1. Contact the IT Help Desk.\n2. Bring or show your student or staff ID card, so they can verify your identity.\n3. They will reset your password for you.\nThey will never ask for your password, so don't share it with anyone."
+  },
+  {
+    "tag": "password",
+    "articles": [
+      "sample_password_reset.txt"
+    ],
+    "question": "Can you reset my account for me?",
+    "answer": "I can't change accounts myself, but you can reset your password in a few minutes:\n1. Go to the account portal and choose \"Forgot password\".\n2. Enter your username and confirm your identity with MFA or your recovery email.\n3. Choose a new password.\nIf you can't confirm your identity, the IT Help Desk can verify you with your ID card."
+  },
+  {
+    "tag": "mfa",
+    "articles": [
+      "sample_mfa.txt"
+    ],
+    "question": "got a new phone how do i move my authenticator",
+    "answer": "Congrats on the new phone. Do this before you wipe the old one:\n1. On your old phone, keep the authenticator app so you can still approve sign-ins.\n2. Sign in to the account portal, open Security settings and choose \"Add sign-in method\".\n3. Pick the authenticator app and scan the QR code with the new phone.\n4. Enter the 6-digit code to finish.\nIf the old phone is already gone, use a backup code. If you have none, contact the IT Help Desk."
+  },
+  {
+    "tag": "mfa",
+    "articles": [
+      "sample_mfa.txt"
+    ],
+    "question": "How do I set up MFA?",
+    "answer": "Here is how to set up MFA with an authenticator app:\n1. Sign in to the account portal and open Security settings.\n2. Choose \"Add sign-in method\" and pick the authenticator app.\n3. Scan the QR code with the app on your phone.\n4. Enter the 6-digit code to finish.\nSave your backup codes in a safe place."
+  },
+  {
+    "tag": "mfa",
+    "articles": [
+      "sample_mfa.txt"
+    ],
+    "question": "Can I tell the help desk my MFA code so they can log in for me?",
+    "answer": "No, please never share MFA codes with anyone, including IT staff.\nIf you can't sign in, contact the IT Help Desk. They will verify your identity with your ID card and reset your MFA, so you can set it up again."
+  },
+  {
+    "tag": "vpn",
+    "articles": [
+      "sample_vpn.txt"
+    ],
+    "question": "vpn says authentication failed",
+    "answer": "Sorry about the VPN error. Try these checks:\n1. Make sure your username and password are correct.\n2. Approve the MFA prompt on your phone.\n3. Check that your device date and time are set automatically.\n4. If you changed your password recently, wait 15 minutes and try again.\nIf it still fails, contact the IT Help Desk and tell them your device, where it happens and the exact error message."
+  },
+  {
+    "tag": "vpn",
+    "articles": [
+      "sample_vpn.txt"
+    ],
+    "question": "do i need vpn when im on campus?",
+    "answer": "No. You don't need the VPN when you are on CampusWiFi.\nYou need it off campus, to reach library databases and internal systems."
+  },
+  {
+    "tag": "vpn",
+    "articles": [
+      "sample_vpn.txt"
+    ],
+    "question": "VPN connects but websites wont open",
+    "answer": "Let's try a quick reset:\n1. Disconnect from the VPN.\n2. Close and restart the VPN client.\n3. Connect again and try the website.\nIf it keeps happening, contact the IT Help Desk with the error message and your operating system."
+  },
+  {
+    "tag": "printing",
+    "articles": [
+      "sample_printing.txt"
+    ],
+    "question": "how do I print from my laptop",
+    "answer": "You can print from your laptop like this:\n1. Install the print client from the software portal.\n2. Add the shared printer named Campus-Print and sign in with your university username.\n3. Send your document to print.\n4. Tap your student or staff card at any campus printer to release it.\nJobs stay in the queue for 24 hours."
+  },
+  {
+    "tag": "printing",
+    "articles": [
+      "sample_printing.txt"
+    ],
+    "question": "my print job is stuck",
+    "answer": "Let's clear it:\n1. Open the print queue on your computer and cancel the stuck job.\n2. Make sure you are on CampusWiFi or the VPN, because the printer can't be reached from other networks.\n3. Send the document again, then tap your card at the printer.\nIf it still fails, contact the IT Help Desk and tell them your device, where it happens and the exact error message."
+  },
+  {
+    "tag": "printing",
+    "articles": [
+      "sample_printing.txt"
+    ],
+    "question": "the printer says paper jam",
+    "answer": "Please don't open the printer yourself. Tell the IT Help Desk the printer's location and the message on its screen, and they will take care of it."
+  },
+  {
+    "tag": "email",
+    "articles": [
+      "sample_email.txt"
+    ],
+    "question": "how to set up uni email on my iphone",
+    "answer": "Here is how to add your university email:\n1. Open the Mail app and add a new account.\n2. Choose the Microsoft account type.\n3. Enter your university email address.\n4. Approve the MFA prompt on your phone.\nIf it doesn't sync later, remove the account, restart the phone and add it again."
+  },
+  {
+    "tag": "email",
+    "articles": [
+      "sample_email.txt"
+    ],
+    "question": "my mailbox is full",
+    "answer": "Let's free some space:\n1. Empty your Deleted Items and Junk folders.\n2. Delete large messages that have attachments.\n3. Archive old mail you want to keep.\nThe mailbox limit for students is 50 GB."
+  },
+  {
+    "tag": "email",
+    "articles": [
+      "sample_email.txt",
+      "sample_help_desk.txt"
+    ],
+    "question": "i got a weird email asking me to verify my account what do i do",
+    "answer": "Good thing you checked first. This looks like a phishing attempt, so:\n1. Don't click any links or open attachments.\n2. Use the \"Report phishing\" button in your mail app, or forward the message to the IT Help Desk.\n3. If you already clicked a link or entered your password, change your password right away and contact the IT Help Desk."
+  },
+  {
+    "tag": "software",
+    "articles": [
+      "sample_software.txt"
+    ],
+    "question": "where can i get office for free",
+    "answer": "Students and staff can install Microsoft Office for free:\n1. Sign in to the software portal with your university account.\n2. Find Microsoft Office and follow the download steps.\n3. Stay signed in, because the licence is linked to your account."
+  },
+  {
+    "tag": "software",
+    "articles": [
+      "sample_software.txt",
+      "sample_labs_accounts.txt"
+    ],
+    "question": "can I install python on the lab computer",
+    "answer": "Lab computers don't allow you to install software or get administrator rights.\nIf you need a program for a course, ask your instructor. They can request it from the IT Help Desk."
+  },
+  {
+    "tag": "software",
+    "articles": [
+      "sample_software.txt"
+    ],
+    "question": "office says my licence expired",
+    "answer": "Let's refresh your licence:\n1. Sign out of Office.\n2. Sign in again with your university email address.\nIf it still fails, contact the IT Help Desk and tell them your device, where it happens and the exact error message."
+  },
+  {
+    "tag": "labs",
+    "articles": [
+      "sample_labs_accounts.txt",
+      "sample_password_reset.txt"
+    ],
+    "question": "my account got locked in the lab",
+    "answer": "Sorry about that. Five wrong password attempts lock an account for 30 minutes.\n1. Wait 30 minutes and try again with the correct password.\n2. If you don't remember it, reset your password on the account portal, which also unlocks the account.\nIf it still fails, contact the IT Help Desk and tell them your device, where it happens and the exact error message."
+  },
+  {
+    "tag": "labs",
+    "articles": [
+      "sample_labs_accounts.txt"
+    ],
+    "question": "i saved my file on the lab desktop and now its gone",
+    "answer": "I'm sorry, that's frustrating. Files saved on a lab desktop are deleted when you log out, so I can't promise it can be recovered.\nPlease contact the IT Help Desk soon and ask whether anything can be done. Next time, save your work to the network drive or cloud storage."
+  },
+  {
+    "tag": "helpdesk",
+    "articles": [
+      "sample_help_desk.txt"
+    ],
+    "question": "how do I contact IT",
+    "answer": "You can reach the IT Help Desk by phone, email, a support ticket on the IT website, or in person at the help desk counter. Contact details and opening hours are on the IT website."
+  },
+  {
+    "tag": "helpdesk",
+    "articles": [
+      "sample_help_desk.txt"
+    ],
+    "question": "what should I put in my ticket?",
+    "answer": "Include these details so they can solve it faster:\n1. Your username (never your password).\n2. Your device and operating system.\n3. The exact error message or a screenshot.\n4. When the problem started.\n5. What you have already tried."
+  },
+  {
+    "tag": "offtopic",
+    "articles": [],
+    "question": "What's the capital of France?",
+    "answer": "I can only help with IT questions. If you have a problem with Wi-Fi, passwords, email, printing or software, I'm happy to help."
+  },
+  {
+    "tag": "offtopic",
+    "articles": [],
+    "question": "can you write my essay for me",
+    "answer": "I can only help with IT questions, so I can't write your essay. If something like your Wi-Fi, email or printing is giving you trouble, tell me and I'll help."
+  },
+  {
+    "tag": "offtopic",
+    "articles": [],
+    "question": "how much does parking cost on campus",
+    "answer": "That isn't an IT question, so I can't help with it. I can help with accounts, passwords, Wi-Fi, email, printing and software."
+  },
+  {
+    "tag": "noarticle",
+    "articles": [],
+    "question": "how do I set up my smart tv in residence",
+    "answer": "I don't have information on that. Please contact the IT Help Desk and tell them your residence building and room, the TV model, and what you have already tried."
+  },
+  {
+    "tag": "clarify",
+    "articles": [],
+    "question": "my internet isn't working",
+    "answer": "Sorry about that. Where are you trying to connect (campus Wi-Fi, home, or mobile data), and on what device?"
+  },
+  {
+    "tag": "clarify",
+    "articles": [],
+    "question": "it's broken",
+    "answer": "Sorry to hear that. What is not working (for example Wi-Fi, email, printing or your account), and what do you see on the screen?"
+  },
+  {
+    "tag": "clarify",
+    "articles": [],
+    "question": "cant login",
+    "answer": "Let's get you in. Where are you trying to sign in (Wi-Fi, a lab computer, email or the account portal), and what message do you see?"
+  }
+]

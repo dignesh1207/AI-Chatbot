@@ -1,0 +1,10 @@
+# Connecting to the campus Wi-Fi
+Source: SAMPLE (example content, replace with your university's real article)
+
+The secure network for students and staff is called CampusWiFi. Visitors can use CampusGuest, which has limited access and needs no university account.
+
+To connect to CampusWiFi: turn on Wi-Fi on your device, choose CampusWiFi from the list, and sign in with your university username and password. Use your username only, not your full email address. If your device asks you to trust a certificate, accept it.
+
+If you cannot connect: open your Wi-Fi settings, choose "Forget this network" for CampusWiFi, turn Wi-Fi off and on, and connect again. If you recently changed your password, update it on every device, because an old saved password causes repeated failures.
+
+If it still fails, contact the IT Help Desk and tell them your device type, the building and room where it happens, and the exact error message.

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+rag/index.json
+eval/results.csv
+eval/blind_sheet.csv
+eval/blind_key.csv
+*.gguf
+*.safetensors
+*.bin
+.env
+.DS_Store
+adapters/
+fused_model/
+Modelfile.local

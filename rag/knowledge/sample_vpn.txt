@@ -1,0 +1,10 @@
+# Using the university VPN
+Source: SAMPLE (example content, replace with your university's real article)
+
+The VPN lets you reach library databases and internal systems from off campus. You do not need it when you are on CampusWiFi.
+
+To install: sign in to the software portal, download the VPN client for your operating system, and install it. Open the client, enter the server address shown in the software portal, and sign in with your university username and password, then approve the MFA prompt.
+
+If you see "authentication failed": check that your username and password are correct, make sure you approved the MFA prompt on your phone, and check that your device date and time are set automatically. If you recently changed your password, wait 15 minutes and try again.
+
+If the VPN connects but a website will not open, disconnect, restart the client, and try again. If the problem continues, contact the IT Help Desk with the error message and your operating system.
