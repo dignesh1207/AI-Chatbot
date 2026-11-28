@@ -1,0 +1,10 @@
+# Scanning and copying on campus printers
+Source: SAMPLE (example content, replace with your university's real article)
+
+The multifunction printers in the library and computer labs can scan and copy. Sign in at the printer with your student card or your university username before you start.
+
+To scan to your email: sign in, choose Scan, choose Scan to Me, place the document face down on the glass or face up in the feeder, and press Start. The scan is sent to your university email as a PDF within a few minutes. Check your junk folder if it does not arrive.
+
+To make a copy: sign in, choose Copy, set the number of copies and colour or black and white, then press Start. Copies are charged to your print balance at the same price as printing.
+
+If the printer says the scan failed or your email is not found, sign out, sign in again and retry. If it still fails, note the printer name or number on the label and contact the IT Help Desk.

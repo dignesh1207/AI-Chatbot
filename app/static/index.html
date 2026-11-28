@@ -6,43 +6,77 @@
 <title>IT Help Desk Assistant</title>
 <style>
   body { font-family: Arial, sans-serif; background: #f3f4f6; margin: 0; }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
   h1 { font-size: 20px; margin: 8px 0; }
-  .note { font-size: 13px; color: #555; margin-bottom: 12px; }
-  #chat { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; height: 60vh; overflow-y: auto; padding: 12px; }
+  .note { font-size: 13px; color: #555; }
+  details { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; padding: 8px 12px; margin: 10px 0; font-size: 14px; }
+  summary { cursor: pointer; font-weight: bold; }
+  #topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  #topics button { background: #fff; color: #1d4ed8; border: 1px solid #93c5fd; padding: 6px 12px; font-size: 14px; }
+  #chat { background: #fff; border: 1px solid #d1d5db; border-radius: 8px; height: 55vh; overflow-y: auto; padding: 12px; }
   .msg { margin: 8px 0; padding: 8px 12px; border-radius: 8px; max-width: 85%; white-space: pre-wrap; line-height: 1.4; }
   .user { background: #dbeafe; margin-left: auto; }
   .bot { background: #f3f4f6; }
-  .src { font-size: 12px; color: #666; margin-top: 6px; }
+  .label { font-size: 11px; color: #92400e; background: #fef3c7; border-radius: 4px; padding: 1px 6px; display: inline-block; margin-bottom: 4px; }
+  .refs { font-size: 12px; margin-top: 6px; }
+  .refs a { color: #1d4ed8; }
+  .follow { font-size: 13px; color: #6b7280; margin-top: 6px; }
   .row { display: flex; gap: 8px; margin-top: 10px; }
   #box { flex: 1; padding: 10px; font-size: 15px; border: 1px solid #9ca3af; border-radius: 6px; }
-  button { padding: 10px 16px; font-size: 15px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+  button { padding: 10px 14px; font-size: 15px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+  button:disabled { background: #93c5fd; cursor: default; }
   button.grey { background: #6b7280; }
-  #invite { font-size: 13px; padding: 4px; width: 140px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>IT Help Desk Assistant</h1>
-  <div class="note">
-    An AI assistant for common IT problems. It can make mistakes. Never type your password here.
-    For urgent or account-specific problems, contact the IT Help Desk.
-    <br>Invite code (if you were given one): <input id="invite" type="password">
-  </div>
+  <h1>IT Help Desk Assistant (Tier 1)</h1>
+  <div class="note">An AI assistant. It can make mistakes. Never type your password here.</div>
+
+  <details>
+    <summary>About: what this assistant can do</summary>
+    <p><b>It can help with:</b> <span id="topicList"></span>.</p>
+    <p><b>It cannot help with:</b> Tier 2 problems (broken laptops, hardware repairs, network outages), creating tickets, or anything that is not IT.</p>
+    <p><b>Your chat</b> is saved only in this browser for 24 hours. Use "Clear chat" to delete it or "Download chat" to keep a copy.</p>
+    <p><b>Coming later:</b> more topics and handing over to a human agent.</p>
+  </details>
+
+  <div id="topics"></div>
   <div id="chat"></div>
   <div class="row">
-    <input id="box" placeholder="Describe your IT problem..." autofocus>
+    <input id="box" placeholder="Describe your IT problem...">
     <button id="send">Send</button>
-    <button id="reset" class="grey">New chat</button>
+  </div>
+  <div class="row">
+    <button id="clear" class="grey">Clear chat</button>
+    <button id="download" class="grey">Download chat</button>
   </div>
 </div>
 <script>
+  var STORE_KEY = "helpdesk_chat";
+  var KEEP_HOURS = 24;
+  var HISTORY_SENT = 6;
   var chat = document.getElementById("chat");
   var box = document.getElementById("box");
-  var chatHistory = [];
-  var busy = false;
+  var sendBtn = document.getElementById("send");
+  var messages = [];   // [{role, content}] - the conversation, also saved in localStorage
 
-  function addMessage(who, text) {
+  function saveChat() {
+    localStorage.setItem(STORE_KEY, JSON.stringify({ saved: Date.now(), messages: messages }));
+  }
+
+  function loadChat() {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return [];
+    var data = JSON.parse(raw);
+    if (Date.now() - data.saved > KEEP_HOURS * 3600 * 1000) {
+      localStorage.removeItem(STORE_KEY);
+      return [];
+    }
+    return data.messages || [];
+  }
+
+  function addBubble(who, text) {
     var div = document.createElement("div");
     div.className = "msg " + who;
     div.textContent = text;
@@ -51,57 +85,103 @@
     return div;
   }
 
-  async function send() {
-    var text = box.value.trim();
-    if (!text || busy) return;
-    busy = true;
+  function showReply(bubble, reply) {
+    bubble.textContent = "";
+    if (reply.kind === "out_of_scope" || reply.kind === "safety" || reply.kind === "error") {
+      var label = document.createElement("div");
+      label.className = "label";
+      label.textContent = reply.kind === "out_of_scope" ? "Outside my topics" : (reply.kind === "safety" ? "Safety reply" : "Error");
+      bubble.appendChild(label);
+    }
+    bubble.appendChild(document.createTextNode(reply.answer));
+    if (reply.references && reply.references.length > 0) {
+      var refs = document.createElement("div");
+      refs.className = "refs";
+      refs.appendChild(document.createTextNode("Sources: "));
+      reply.references.forEach(function (r, i) {
+        if (i > 0) refs.appendChild(document.createTextNode("; "));
+        if (r.url && r.url.indexOf("http") === 0) {
+          var a = document.createElement("a");
+          a.href = r.url; a.target = "_blank"; a.textContent = r.title;
+          refs.appendChild(a);
+        } else {
+          refs.appendChild(document.createTextNode(r.title));
+        }
+      });
+      bubble.appendChild(refs);
+    }
+    if (reply.follow_up) {
+      var f = document.createElement("div");
+      f.className = "follow";
+      f.textContent = reply.follow_up;
+      bubble.appendChild(f);
+    }
+    chat.scrollTop = chat.scrollHeight;
+  }
+
+  async function send(text) {
+    text = (text || box.value).trim();
+    if (!text || sendBtn.disabled) return;
     box.value = "";
-    addMessage("user", text);
-    var bubble = addMessage("bot", "...");
-
-    var headers = { "Content-Type": "application/json" };
-    var code = document.getElementById("invite").value;
-    if (code) headers["X-Invite"] = code;
-
+    sendBtn.disabled = true;
+    addBubble("user", text);
+    var bubble = addBubble("bot", "Typing...");
+    var reply;
     try {
       var res = await fetch("/chat", {
         method: "POST",
-        headers: headers,
-        body: JSON.stringify({ message: text, history: chatHistory })
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, history: messages.slice(-HISTORY_SENT) })
       });
-      var reader = res.body.getReader();
-      var decoder = new TextDecoder();
-      var answer = "";
-      bubble.textContent = "";
-      while (true) {
-        var part = await reader.read();
-        if (part.done) break;
-        answer += decoder.decode(part.value, { stream: true });
-        bubble.textContent = answer;
-        chat.scrollTop = chat.scrollHeight;
-      }
-      if (res.ok) {
-        chatHistory.push({ role: "user", content: text });
-        chatHistory.push({ role: "assistant", content: answer });
-        var sources = JSON.parse(decodeURIComponent(res.headers.get("X-Sources") || "[]"));
-        if (sources.length > 0) {
-          var src = document.createElement("div");
-          src.className = "src";
-          src.textContent = "Sources: " + sources.map(function (s) { return s.title; }).join("; ");
-          bubble.appendChild(src);
-        }
-      }
+      reply = await res.json();
     } catch (e) {
-      bubble.textContent = "Could not reach the server.";
+      reply = { kind: "error", answer: "Could not reach the server.", references: [], follow_up: "" };
     }
-    busy = false;
+    showReply(bubble, reply);
+    if (reply.kind !== "error" && reply.kind !== "safety") {   // a pasted password is never saved
+      messages.push({ role: "user", content: text });
+      messages.push({ role: "assistant", content: reply.answer });
+      saveChat();
+    }
+    sendBtn.disabled = false;
     box.focus();
   }
 
-  document.getElementById("send").onclick = send;
+  function greet() {
+    addBubble("bot", "Hi! I'm the IT Help Desk assistant. Pick a topic below or describe your problem.");
+  }
+
+  async function start() {
+    var info = await (await fetch("/health")).json();
+    document.getElementById("topicList").textContent = info.topics.join(", ");
+    info.topics.forEach(function (t) {
+      var b = document.createElement("button");
+      b.textContent = t;
+      b.onclick = function () { send("I need help with " + t.toLowerCase()); };
+      document.getElementById("topics").appendChild(b);
+    });
+    messages = loadChat();
+    if (messages.length === 0) greet();
+    messages.forEach(function (m) { addBubble(m.role === "user" ? "user" : "bot", m.content); });
+  }
+
+  sendBtn.onclick = function () { send(); };
   box.addEventListener("keydown", function (e) { if (e.key === "Enter") send(); });
-  document.getElementById("reset").onclick = function () { chatHistory = []; chat.innerHTML = ""; };
-  addMessage("bot", "Hi! I'm the IT Help Desk assistant. What problem are you having?");
+  document.getElementById("clear").onclick = function () {
+    messages = [];
+    localStorage.removeItem(STORE_KEY);
+    chat.innerHTML = "";
+    greet();
+  };
+  document.getElementById("download").onclick = function () {
+    var lines = messages.map(function (m) { return (m.role === "user" ? "You: " : "Assistant: ") + m.content; });
+    var blob = new Blob([lines.join("\n\n")], { type: "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "helpdesk_chat.txt";
+    a.click();
+  };
+  start();
 </script>
 </body>
 </html>

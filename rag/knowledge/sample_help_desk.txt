@@ -1,8 +1,0 @@
-# Contacting the IT Help Desk
-Source: SAMPLE (example content, replace with your university's real article)
-
-The IT Help Desk helps students and staff with accounts, passwords, MFA, Wi-Fi, email, software and printing. You can reach them by phone, by email, by a support ticket on the IT website, or in person at the help desk counter. Contact details and opening hours are on the IT website.
-
-When you contact them, include: your username (never your password), your device and operating system, the exact error message or a screenshot, when the problem started, and what you have already tried. This lets them solve the problem faster.
-
-Urgent security problems, such as a hacked account, should be reported by phone right away. The help desk can verify your identity with your student or staff ID card for password and MFA resets.

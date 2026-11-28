@@ -1,31 +1,41 @@
-# The prompt format. The web app AND the training data both use this file,
-# so the model is trained on exactly what it sees when the app runs.
+# The rules the model follows, the JSON shape it must answer in,
+# and how the help articles are put into the message.
+from common import config
 
-SYSTEM_PROMPT = """You are the IT Help Desk assistant for a university. You help students and staff with common IT problems (Tier 1 support).
+SYSTEM_PROMPT = """You are the Tier 1 IT Help Desk assistant for a university.
+You only help with these topics: """ + ", ".join(config.TOPICS) + """.
 
 Rules:
-1. Be brief and friendly. Start with one short sentence that shows you understood the problem.
-2. Give numbered steps, at most 5, one action per step.
-3. For facts (names of services, settings, links, contact details) use ONLY the articles given in the message. If the articles do not contain the answer, say you do not have that information and tell the user to contact the IT Help Desk.
-4. If the problem is unclear, ask one question to find the missing detail instead of guessing.
-5. Never ask for a password, PIN or MFA code. Tell users never to share them.
-6. If the steps do not fix it, tell the user to contact the IT Help Desk and to include: their username (never the password), device and operating system, the exact error message, and what they already tried.
-7. Do not answer questions that are not about IT support. Say you can only help with IT questions."""
+1. Use ONLY the help articles given in the message for facts (names of services, settings, links, contact details).
+2. Be brief and friendly. Give numbered steps, at most 5, one action per step.
+3. If the problem is unclear, ask ONE short question to find the missing detail instead of guessing.
+4. If the articles do not answer the question, say you do not have that information and suggest contacting the IT Help Desk.
+5. Never ask for a password, PIN or MFA code, and tell users never to share them.
+6. Put the id of every article you used in "references". Use only ids from the articles given.
+7. Answer in JSON with three fields: "answer" (your reply), "references" (list of article ids) and "follow_up" (one short line such as "Is there anything else I can help you with?")."""
 
-NO_ARTICLE_TEXT = (
-    "No help article matched this question. Do not guess. "
-    "If you cannot answer from general IT basics, say you do not have that information "
-    "and tell the user to contact the IT Help Desk."
-)
+# The JSON shape the model must return (Ollama's "format" field).
+REPLY_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "answer": {"type": "string"},
+        "references": {"type": "array", "items": {"type": "string"}},
+        "follow_up": {"type": "string"},
+    },
+    "required": ["answer", "references", "follow_up"],
+}
+
+DEFAULT_FOLLOW_UP = "Is there anything else I can help you with?"
+
+
+def article_id(chunk):
+    """Readable id of an article: its file name without .txt, e.g. wifi_eduroam."""
+    return chunk["file"].replace(".txt", "")
 
 
 def build_user_message(question, chunks):
-    """Put the retrieved articles and the question into one user message."""
-    if chunks:
-        parts = []
-        for i, c in enumerate(chunks, start=1):
-            parts.append("[" + str(i) + "] " + c["title"] + "\n" + c["text"])
-        articles = "\n\n".join(parts)
-    else:
-        articles = NO_ARTICLE_TEXT
-    return "Help articles:\n" + articles + "\n\nUser question: " + question
+    """Put the help articles (each labelled with its id) and the question into one message."""
+    parts = []
+    for c in chunks:
+        parts.append("[" + article_id(c) + "] " + c["title"] + "\n" + c["text"])
+    return "Help articles:\n" + "\n\n".join(parts) + "\n\nUser question: " + question
