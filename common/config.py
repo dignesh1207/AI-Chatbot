@@ -13,7 +13,7 @@ TEMPERATURE = float(os.environ.get("TEMPERATURE", "0.3"))
 NUM_CTX = int(os.environ.get("NUM_CTX", "4096"))      # context window we ask Ollama for
 
 TOP_K = int(os.environ.get("TOP_K", "3"))              # how many article chunks the model gets
-MIN_SCORE = float(os.environ.get("MIN_SCORE", "0.45")) # best chunk below this = out of scope (measure it!)
+MIN_SCORE = float(os.environ.get("MIN_SCORE", "0.50")) # best chunk below this = out of scope (measure it!)
 MAX_HISTORY = int(os.environ.get("MAX_HISTORY", "6"))  # earlier messages sent with a question
 
 # The only topics the bot helps with. Shown on the website and in the out-of-scope reply.
