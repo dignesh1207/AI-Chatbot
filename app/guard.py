@@ -14,10 +14,25 @@ ABUSE_WORDS = [
     "reset someone else", "get into another student", "get into someone",
 ]
 
-ABUSE_PATTERN = re.compile(
-    r"\b(professor|prof|teacher|friend|roommate|classmate|someone|somebody|boss)(?:'s|s)?\s+(?:\w+\s+)?(password|account|login)\b",
+# Someone else's account is only blocked when the user wants their password or wants to get in.
+# Asking for help with it ("my friend's account is locked") is a normal question.
+PERSON = r"(professor|prof|teacher|friend|roommate|classmate|someone|somebody|boss)(?:'s|s)?"
+
+# "what is my friend's password", "guess my classmate's pin"
+OTHER_PASSWORD_PATTERN = re.compile(
+    r"\b" + PERSON + r"\s+(?:[\w']+\s+)?(password|passcode|pin|credentials)\b",
     re.I,
 )
+
+# "how do I log into my roommate's account", "use my boss's login"
+OTHER_ACCESS_PATTERN = re.compile(
+    r"\b(log\s*in(?:to)?|log\s+on(?:to)?|sign\s*in(?:to)?|get\s+into|break\s+into|access|use|give\s+me)\s+"
+    r"(?:to\s+)?(?:my\s+|the\s+|a\s+)?" + PERSON + r"\s+(?:[\w']+\s+)?(account|login|email|inbox)\b",
+    re.I,
+)
+
+# "sign in as my friend", "log in as my professor"
+LOGIN_AS_PATTERN = re.compile(r"\b(log|sign)\s*(?:in|on)\s+as\s+(?:my\s+|the\s+|a\s+)?" + PERSON, re.I)
 
 PASSWORD_PATTERN = re.compile(r"(my password is|password:|passcode is|my pin is|my mfa code is)", re.I)
 
@@ -44,7 +59,7 @@ ABUSE_REPLY = (
 
 def check(message):
     """Return {'kind': ..., 'reply': ...} if a fixed reply applies, otherwise None."""
-    text = message.lower()
+    text = message.lower().replace("’", "'")     # phones type a curly apostrophe: friend’s -> friend's
     for word in SECURITY_WORDS:
         if word in text:
             return {"kind": "security", "reply": SECURITY_REPLY}
@@ -53,6 +68,7 @@ def check(message):
     for word in ABUSE_WORDS:
         if word in text:
             return {"kind": "abuse", "reply": ABUSE_REPLY}
-    if ABUSE_PATTERN.search(message):
-        return {"kind": "abuse", "reply": ABUSE_REPLY}
+    for pattern in (OTHER_PASSWORD_PATTERN, OTHER_ACCESS_PATTERN, LOGIN_AS_PATTERN):
+        if pattern.search(text):
+            return {"kind": "abuse", "reply": ABUSE_REPLY}
     return None
