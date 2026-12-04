@@ -80,6 +80,13 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
         if ref_id in sent and sent[ref_id] not in refs:
             refs.append(sent[ref_id])
 
+    # if the model cited nothing, cite the best search result
+    # (but not when it asks a question or says it has no information)
+    text = str(data.get("answer", "")).strip()
+    no_info = "don't have" in text.lower() or "do not have" in text.lower()
+    if not refs and not text.endswith("?") and not no_info:
+        refs.append(sent[prompt.article_id(chunks[0])])
+
     reply = {
         "kind": "rag",
         "answer": str(data.get("answer", "")).strip(),

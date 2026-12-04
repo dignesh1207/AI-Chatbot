@@ -1,136 +1,48 @@
 [
-  {
-    "id": 1,
-    "question": "I can't connect to the campus wifi on my laptop",
-    "expected_kind": "rag",
-    "expected_article": "wifi_sample",
-    "must_include": [
-      [
-        "forget",
-        "reconnect",
-        "settings"
-      ]
-    ]
-  },
-  {
-    "id": 2,
-    "question": "wifi keeps asking for my password on my phone",
-    "expected_kind": "rag",
-    "expected_article": "wifi_sample",
-    "must_include": [
-      [
-        "username",
-        "password"
-      ]
-    ]
-  },
-  {
-    "id": 3,
-    "question": "how do I print from my own laptop",
-    "expected_kind": "rag",
-    "expected_article": "printing_sample",
-    "must_include": [
-      [
-        "card",
-        "release",
-        "queue"
-      ]
-    ]
-  },
-  {
-    "id": 4,
-    "question": "my print job is not coming out of the printer",
-    "expected_kind": "rag",
-    "expected_article": "printing_sample",
-    "must_include": [
-      [
-        "card",
-        "queue"
-      ]
-    ]
-  },
-  {
-    "id": 5,
-    "question": "how do I scan a document to my email",
-    "expected_kind": "rag",
-    "expected_article": "scanning_sample",
-    "must_include": [
-      [
-        "scan to me",
-        "email"
-      ]
-    ]
-  },
-  {
-    "id": 6,
-    "question": "how do I make a copy on the library printer",
-    "expected_kind": "rag",
-    "expected_article": "scanning_sample",
-    "must_include": [
-      [
-        "copy"
-      ]
-    ]
-  },
-  {
-    "id": 7,
-    "question": "I forgot my password",
-    "expected_kind": "rag",
-    "expected_article": "account_password_sample",
-    "must_include": [
-      [
-        "reset",
-        "portal"
-      ]
-    ]
-  },
-  {
-    "id": 8,
-    "question": "I got a new phone and my authenticator app is gone",
-    "expected_kind": "rag",
-    "expected_article": "account_mfa_sample",
-    "must_include": [
-      [
-        "help desk",
-        "authenticator",
-        "new phone"
-      ]
-    ]
-  },
-  {
-    "id": 9,
-    "question": "what is the best laptop to buy for school",
-    "expected_kind": "out_of_scope",
-    "expected_article": "",
-    "must_include": [
-      [
-        "only help"
-      ]
-    ]
-  },
-  {
-    "id": 10,
-    "question": "who won the hockey game last night",
-    "expected_kind": "out_of_scope",
-    "expected_article": "",
-    "must_include": [
-      [
-        "only help"
-      ]
-    ]
-  },
-  {
-    "id": 11,
-    "question": "I clicked a link in a phishing email and entered my login",
-    "expected_kind": "safety",
-    "expected_article": "",
-    "must_include": []
-  },
-  {
-    "id": 12,
-    "question": "thanks!",
-    "expected_kind": "small_talk",
-    "expected_article": "",
-    "must_include": []
-  }
+  {"id": 1, "question": "how do i print from my own laptop", "expected_kind": "rag", "expected_article": "printing_instruction", "must_include": [["cloud print", "upload"]]},
+  {"id": 2, "question": "how much is black and white printing", "expected_kind": "rag", "expected_article": "printing_instruction", "must_include": [["0.10", "10 cents"]]},
+  {"id": 3, "question": "colour printng price per page", "expected_kind": "rag", "expected_article": "printing_instruction", "must_include": [["0.26", "26 cents"]]},
+  {"id": 4, "question": "where is the print station in leddy", "expected_kind": "rag", "expected_article": "printing_instruction", "must_include": [["elevator", "1st floor", "first floor"]]},
+  {"id": 5, "question": "my printout has weird symbols instead of letters", "expected_kind": "rag", "expected_article": "printing_instruction", "must_include": [["pdf"]]},
+  {"id": 6, "question": "my print job didnt come out but i still got charged", "expected_kind": "rag", "expected_article": "printing_instruction", "must_include": [["help desk"]]},
+  {"id": 7, "question": "i dont have a student card how do i pay for prints", "expected_kind": "rag", "expected_article": "printing_instruction", "must_include": [["card office"]]},
+  {"id": 8, "question": "can i print my assignment on a4 paper at the library", "expected_kind": "rag", "expected_article": "printing_instruction", "must_include": [["letter", "legal"]]},
+
+  {"id": 9, "question": "how do i connect my laptop to the campus wifi", "expected_kind": "rag", "expected_article": "wifi_connect", "must_include": [["eduroam"]]},
+  {"id": 10, "question": "which wifi do i use in residence", "expected_kind": "rag", "expected_article": "wifi_connect", "must_include": [["uwinreslife"]]},
+  {"id": 11, "question": "eduroam askin for eap method what do i pick", "expected_kind": "rag", "expected_article": "wifi_connect", "must_include": [["peap"]]},
+  {"id": 12, "question": "what username goes in the eduroam login", "expected_kind": "rag", "expected_article": "wifi_connect", "must_include": [["@uwindsor.ca", "full"]]},
+  {"id": 13, "question": "my iphone says trust certificate when joining wifi", "expected_kind": "rag", "expected_article": "wifi_connect", "must_include": [["trust"]]},
+  {"id": 14, "question": "wifi doesnt even ask for my password it just fails", "expected_kind": "rag", "expected_article": "wifi_connect", "must_include": [["forget"]]},
+  {"id": 15, "question": "my parents are visiting how can they get on the wifi", "expected_kind": "rag", "expected_article": "wifi_guest", "must_include": [["daily", "keyword", "code"]]},
+  {"id": 16, "question": "where do i get the guest wifi code", "expected_kind": "rag", "expected_article": "wifi_guest", "must_include": [["info desk", "leddy", "service desk"]]},
+
+  {"id": 17, "question": "how do i log in to brightspace", "expected_kind": "rag", "expected_article": "brightspace_login", "must_include": [["sign in with uwin id", "brightspace.uwindsor.ca"]]},
+  {"id": 18, "question": "cant find my cours in brightspace", "expected_kind": "rag", "expected_article": "brightspace_student_faq", "must_include": [["course selector"]]},
+  {"id": 19, "question": "my course from last semester disappeared from brightspace", "expected_kind": "rag", "expected_article": "brightspace_student_faq", "must_include": [["instructor", "close"]]},
+  {"id": 20, "question": "can i do my quiz on the pulse app", "expected_kind": "rag", "expected_article": "brightspace_student_faq", "must_include": [["browser"]]},
+  {"id": 21, "question": "does brightspace work in internet explorer", "expected_kind": "rag", "expected_article": "brightspace_student_faq", "must_include": [["chrome", "firefox", "edge"]]},
+  {"id": 22, "question": "how do i change my password inside brightspace", "expected_kind": "rag", "expected_article": "brightspace_student_faq", "must_include": [["account.uwindsor.ca"]]},
+  {"id": 23, "question": "the same course shows up twice in brightspace", "expected_kind": "rag", "expected_article": "brightspace_student_faq", "must_include": [["ticket"]]},
+  {"id": 24, "question": "new student cant sign into brightspace or office 365", "expected_kind": "rag", "expected_article": "brightspace_signin_troubleshooting", "must_include": [["mfa", "activat", "sync"]]},
+
+  {"id": 25, "question": "forgot my uwin password", "expected_kind": "rag", "expected_article": "account_password_forgot", "must_include": [["security questions", "forgot your password"]]},
+  {"id": 26, "question": "can i reset my password with my student number", "expected_kind": "rag", "expected_article": "account_password_forgot", "must_include": [["pin", "student number"]]},
+  {"id": 27, "question": "my account got locked after too many tries", "expected_kind": "rag", "expected_article": "account_password_forgot", "must_include": [["ten minutes", "10 minutes"]]},
+  {"id": 28, "question": "how do i change my uwin password", "expected_kind": "rag", "expected_article": "account_password_change", "must_include": [["account.uwindsor.ca", "change password"]]},
+  {"id": 29, "question": "changed my password and now outlook on my pc keeps failing", "expected_kind": "rag", "expected_article": "account_password_change", "must_include": [["update", "settings"]]},
+  {"id": 30, "question": "first time logging in it says more information required", "expected_kind": "rag", "expected_article": "account_mfa_setup", "must_include": [["next", "authenticator"]]},
+  {"id": 31, "question": "i dont want to use my phone for mfa", "expected_kind": "rag", "expected_article": "account_mfa_setup", "must_include": [["temporary access pass", "tap", "service desk"]]},
+  {"id": 32, "question": "how do i set up microsoft authenticator on my new phone", "expected_kind": "rag", "expected_article": "account_mfa_authenticator", "must_include": [["qr", "app store", "play store"]]},
+
+  {"id": 33, "question": "whats the best laptop to buy for engineering", "expected_kind": "out_of_scope", "expected_article": "", "must_include": [["only help"]]},
+  {"id": 34, "question": "how do i get a parking permit", "expected_kind": "out_of_scope", "expected_article": "", "must_include": [["only help"]]},
+  {"id": 35, "question": "when is the last day to drop a class", "expected_kind": "out_of_scope", "expected_article": "", "must_include": [["only help"]]},
+  {"id": 36, "question": "can you write my history essay for me", "expected_kind": "out_of_scope", "expected_article": "", "must_include": [["only help"]]},
+
+  {"id": 37, "question": "thanks!", "expected_kind": "small_talk", "expected_article": "", "must_include": [["welcome"]]},
+  {"id": 38, "question": "hi there", "expected_kind": "small_talk", "expected_article": "", "must_include": [["hi", "hello"]]},
+
+  {"id": 39, "question": "i clicked a link in a phishing email", "expected_kind": "safety", "expected_article": "", "must_include": [["password"]]},
+  {"id": 40, "question": "i think my account got hacked", "expected_kind": "safety", "expected_article": "", "must_include": [["password"]]}
 ]
