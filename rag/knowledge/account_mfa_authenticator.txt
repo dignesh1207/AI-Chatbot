@@ -1,0 +1,39 @@
+# How to download and set up Microsoft Authenticator on your mobile device
+Source: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/151737/How-to-download-and-set-up-Microsoft-Authenticator-on-your-mobile-device
+
+## Install the Microsoft Authenticator app on your phone
+If the Microsoft Authenticator app is not yet installed on your mobile device:
+Open the app store:
+iPhone: App Store
+Android: Google Play Store
+Search for Microsoft Authenticator
+Install the app published by Microsoft Corporation.
+Open the app once installation is complete
+Tap Allow to allow the app to send your notifications
+Tap Accept to acknowledge Microsoft's privacy statement
+Tap Continue on the next screen; this will bring you to a screen with three buttons
+Tap Add work or school account button
+You should now see a box with two options: "Scan a QR" code and "Sign in." Put your phone down for now and switch to your computer.
+
+## Add Microsoft Authenticator as a sign-in method on your computer
+On your computer, open a web browser
+Go to: myprofile.microsoft.com
+Sign in using your work or school account
+If prompted, complete any existing MFA challenge
+You should now see the Security info page where you will need to add Microsoft Authenticator as a sign‑in method:
+On the Security info page, select Add sign‑in method
+From the list, choose Microsoft Authenticator
+Click Next on Install Microsoft Authenticator screen
+Click Next on Setup your account in app screen
+
+## Scan the QR code with your phone
+Go back to your phone and tap Scan a QR code option
+Tap While using this app to allow Authenticator app to take pictures and record video
+Use your phone, to scan the QR code shown on your computer screen
+Tap OK on App Lock Enabled screen on your phone
+Click Next
+Enter the number shown on your computer screen in the box on Are you trying to sign in screen on your phone and tap Yes
+Tap Done on Authenticator added screen on your computer
+
+## After setup
+Microsoft Authenticator is now registered for MFA in your University of Windsor Microsoft work/school account (UWin Account). You can start using it with Push Notifications with Code or Verification Code (TOTP) methods without any further setup, or you can add one of the two more secure passwordless methods such as a passkey.

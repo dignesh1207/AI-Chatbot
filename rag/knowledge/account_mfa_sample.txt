@@ -1,8 +1,0 @@
-# Multi-factor authentication (MFA) setup and problems
-Source: SAMPLE (example content, replace with your university's real article)
-
-MFA adds a second step when you sign in. The recommended method is an authenticator app on your phone. To set it up: sign in to the account portal, open Security settings, choose "Add sign-in method", pick the authenticator app, and scan the QR code with the app. Enter the 6-digit code to finish.
-
-If you get a new phone: before you wipe the old phone, add the authenticator app on the new phone while you can still approve sign-ins on the old one. If the old phone is already gone, use one of your backup codes, which you can save when you first set up MFA.
-
-If you have lost your phone and have no backup codes, contact the IT Help Desk. They will verify your identity with your ID card and reset your MFA so you can set it up again. Never share MFA codes with anyone, including IT staff.

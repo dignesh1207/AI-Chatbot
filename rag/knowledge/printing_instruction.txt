@@ -1,0 +1,43 @@
+# Printing at Leddy Library
+Source: https://leddy.uwindsor.ca/library-computing/print-copy
+
+## How to print on workstation
+Printing and photocopying is available on the library's first floor.
+Find an open computer workstation on the first floor of the Main Building.
+Locate the computer Station Print ID as labeled on the desktop wallpaper once you've logged onto the machine.
+Have your files ready on a USB flash drive or access them online from Microsoft Office, Google Drive or another cloud storage service.
+Print your file(s) to one of the printers:
+Leddy Main - Monochrome (black and white)
+Leddy Main - Colour
+Go to the print station located just east of the elevators on the 1st floor.
+At the monitors, find and select the Station Print ID as noted. Select the file(s) you want to print, and follow the on-screen instructions to print.
+Swipe your print card through the card reader with the stripe toward the light, to deduct the cost of the print from your account. A notification message will appear with the location of the printer where your print job was sent.
+When you're finished printing, make sure you sign-out of all accounts and remember to take your USB drive. This will ensure that no one will be able to access your files or accounts.
+
+## How to print cloud
+Printing and photocopying is available on the library's first floor.
+Connect to the Cloud Printing Website.
+Select the "Main Campus" as the printer location.
+Select the "Leddy Library" printer.
+Click "Upload A Document"
+Enter a Print ID for Job (This ID is what shows up on the print station).
+Upload your document and slick submit.
+Go to the print station located just east of the elevators on the 1st floor.
+At the monitors, find and select the Station Print ID as noted. Select the file(s) you want to print, and follow the on-screen instructions to print.
+Swipe your print card through the card reader with the stripe toward the light, to deduct the cost of the print from your account. A notification message will appear with the location of the printer where your print job was sent.
+When you're finished printing, make sure you sign-out of all accounts and remember to take your USB drive. This will ensure that no one will be able to access your files or accounts.
+
+## Printing cost
+Black and white printing: $0.10 per page.
+Colour printing: $0.26 per page
+Printing is double-sided by default on black and white printers.
+
+## Troubleshooting and Tips
+Wrong characters in printout: try printing to PDF and then printing the resulting PDF file.
+Test your printouts by printing 1 or 2 pages before printing large documents.
+When you're finished printing, make sure you sign-out of all accounts and remember to take your USB drive. This will ensure that no one will be able to access your files or accounts.
+If you do not have a UWin student card, you will need to contact the UWin Card Office. 
+If your print job does not go through and your account has been charged, please see the IT Help Desk staff for support.
+
+## Available Paper Sizes
+Letter 8.5 X 11 (216 x 279 mm) paper size AND Legal 8.5 x 14 inches (216 x 356 mm) paper size. DO NOT switch to A4 paper size when printing!
