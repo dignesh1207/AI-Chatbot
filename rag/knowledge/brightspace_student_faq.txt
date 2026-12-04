@@ -1,0 +1,22 @@
+# Brightspace Student FAQs
+Source: https://www.uwindsor.ca/brightspace/306/student-faqs
+
+## Logging in and passwords
+To log in, go to brightspace.uwindsor.ca (https://brightspace.uwindsor.ca/d2l/login) and sign in with your UWin ID email (UWinID@uwindsor.ca) and password. Then find your course in the course selector in the mini-nav bar at the top of the page.
+You cannot change your password in Brightspace, because Brightspace uses your UWinID password. To change or reset it, go to account.uwindsor.ca (https://account.uwindsor.ca).
+
+## Can't find or see a course
+To find your courses, use the course selector at the top of the page. D2L's guide "Navigating Brightspace" explains it: https://community.d2l.com/brightspace/kb/articles/18103-navigate-brightspace-and-find-your-course
+Courses close automatically when a new term begins (January 1, May 1 and September 1), so you will no longer see last term's courses. An instructor may close a course earlier or keep it open longer.
+To get course materials after a course has closed, contact your instructor. They can open the course site again or send you the materials.
+If you see duplicate courses, submit a ticket at https://www.uwindsor.ca/brightspace/ticket and include the course code that should be removed.
+
+## Brightspace Pulse mobile app
+Brightspace Pulse is the mobile app for Brightspace, available on Google Play and the App Store. It sends you course notifications on the go. Do not use it for quizzes or assignments, because the app has limitations. Use a web browser instead (Safari on iPhone, Chrome on Android).
+For problems with the app, see D2L's troubleshooting guide: https://community.d2l.com/brightspace/kb/articles/33750-troubleshooting-brightspace-pulse
+
+## Supported web browsers
+Brightspace supports current versions of Chrome, Firefox, Edge and Safari. Internet Explorer will not work. See D2L's browser requirements: https://community.d2l.com/brightspace/kb/articles/5663-browser-support
+
+## Getting help
+To report a Brightspace problem, open a Brightspace ticket at https://uwindsor.teamdynamix.com/TDClient/1975/Portal/Requests/ServiceDet?ID=52423

@@ -1,0 +1,19 @@
+# Connecting Computers and Mobile Devices to University of Windsor Wi-Fi (eduroam)
+Source: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/51728/Connecting-Computers-and-Mobile-Devices-to-University-of-Windsor-Wi-Fi
+
+## Which user uses what wifi
+The general rule of thumb is that students use eduroam, students living in residence use uwinreslife while in the residence only, and faculty/staff use uwinsecure. 
+
+## Connecting To Wi-Fi
+Open Wi-Fi settings on your device and select the network (eduroam/uwinreslife/uwinsecure)
+If you are not prompted to enter any information, forget the network on the device and try connecting again.
+Depending on your device you will be prompted for different settings (may need to tap on advanced setting for Android). Here is the list of all possibilities. Fill in any you see (Most computers will only ask for Username and Password).
+EAP method: PEAP
+Phase 2 authentication: MSCHAPV2
+CA certificate: Use System Certificates (or choose "Do not validate" if this is not an option)
+Domain: uwindsor.ca
+Identity (username): Your full UWindsor email (example@uwindsor.ca)
+Anonymous identity: Your full UWindsor email (example@uwindsor.ca)
+Password: Your UWinID password
+If prompted to trust a certificate after signing in (mainly iPhone) tap trust.
+

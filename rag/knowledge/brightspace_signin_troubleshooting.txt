@@ -1,0 +1,21 @@
+# Sign In Troubleshooting Tips
+Source: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/95903/Sign-In-Troubleshooting-Tips
+
+## Students: can't sign in to Brightspace, Office 365 or UWinsite Student
+If you cannot access Brightspace, Microsoft 365 Apps (Office 365) or UWinsite Student through the UWindsor sign-in, make sure your UWin Account is fully activated:
+1. Set up your multi-factor authentication (MFA) options: http://ask.uwindsor.ca/app/answers/detail/a_id/536
+2. Extend your UWin Account: http://ask.uwindsor.ca/app/answers/detail/a_id/314
+3. If you still cannot sign in, try syncing your account: http://userid.net.uwindsor.ca/m/uwinid_sync/syncid
+
+## Faculty and staff: can't sign in
+If you cannot access Brightspace, Microsoft 365 Apps (Office 365), myUWinfo, UWinsite Finance or UWinsite Student, make sure you have:
+1. Activated your UWin Account: https://userid.net.uwindsor.ca/m/emp_activation/emp
+2. Set up your MFA options (on-campus: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/ArticleDet?ID=94574, off-campus: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/ArticleDet?ID=94581).
+3. Waited long enough: some systems can take up to one business day to recognize your credentials.
+4. Completed the system access request form if needed. For example, staff access to UWinsite Student is role-based and only given when needed.
+
+## Everyone: sign-in tips
+On the "Sign in" screen, type or select your full UWinID@uwindsor.ca address, including the "@uwindsor.ca" part.
+To check that your UWin Account password is correct, go to https://account.uwindsor.ca/password/verify
+To change or reset your password, go to https://account.uwindsor.ca/ (more information: https://www.uwindsor.ca/itservices/uwinid).
+If none of these steps fix the problem, submit an incident ticket: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/Requests/ServiceCatalog?CategoryID=3293

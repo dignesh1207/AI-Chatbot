@@ -1,0 +1,15 @@
+# How to Log into Brightspace
+Source: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/148392/How-to-Log-into-Brightspace
+
+## What is Brightspace
+D2L Brightspace is the University of Windsor's Learning Management System (LMS), used since the Winter 2023 semester. It is a cloud-based platform where you find your courses, course content and tools for learning. D2L updates the platform every month.
+
+## How to log into Brightspace
+1. Go to https://brightspace.uwindsor.ca
+2. Select "Sign in with UWin ID".
+3. Enter your UWin ID email (UWinID@uwindsor.ca) and your UWin Account password.
+
+## More help with Brightspace
+If you have problems signing in with your UWin Account, see the "Sign In Troubleshooting Tips" article.
+For general information and self-help, see D2L Brightspace - Help & Resources at https://www.uwindsor.ca/brightspace/
+To report a problem with Brightspace, open a ticket through Service - Brightspace LMS at https://uwindsor.teamdynamix.com/TDClient/1975/Portal/Requests/ServiceDet?ID=52423
