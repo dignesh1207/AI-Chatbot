@@ -61,14 +61,39 @@ def make_chunks(filename, title, source, paragraphs):
     return result
 
 
+TOPIC_PREFIXES = ("printing_", "wifi_", "scanning_", "account_")
+
+
+def check_article(name, title, source, paragraphs):
+    """Problems with an article's format (see README "Article format"). Empty list = fine."""
+    problems = []
+    if not name.startswith(TOPIC_PREFIXES):
+        problems.append("file name should start with " + ", ".join(TOPIC_PREFIXES) + " and a detail, e.g. wifi_eduroam.txt")
+    if title == name:
+        problems.append("no '# Title' line at the top")
+    if not source:
+        problems.append("no 'Source: https://...' line under the title")
+    elif not source.startswith("http"):
+        problems.append("source is not a link: " + source[:40])
+    if not paragraphs:
+        problems.append("no text after the title")
+    return problems
+
+
 def main():
     all_chunks = []
+    warnings = 0
     for name in sorted(os.listdir(config.KNOWLEDGE_DIR)):
         if not name.endswith(".txt"):
             continue
         path = os.path.join(config.KNOWLEDGE_DIR, name)
         title, source, paragraphs = read_article(path)
+        for problem in check_article(name, title, source, paragraphs):
+            print("WARNING", name + ":", problem)
+            warnings += 1
         all_chunks.extend(make_chunks(name, title, source, paragraphs))
+    if warnings:
+        print(warnings, "warning(s). The index is still built, but please fix them.")
 
     if not all_chunks:
         print("No .txt files found in", config.KNOWLEDGE_DIR)
