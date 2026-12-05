@@ -78,28 +78,65 @@ TOPIC_WORDS = {
 }
 
 # Words that add no detail ("I need help with ...", "printer problem please")
-CLARIFY_FILLER = {"i", "i'm", "need", "needs", "help", "with", "me", "my", "please", "a", "an", "the", "and",
-                  "for", "some", "about", "question", "questions", "issue", "issues", "problem", "problems",
-                  "trouble", "having", "have", "can", "you", "hi", "hello", "hey", "in", "on", "to"}
+CLARIFY_FILLER = {"i", "i'm", "im", "am", "is", "are", "need", "needs", "help", "with", "me", "my", "please",
+                  "a", "an", "the", "and", "for", "some", "about", "question", "questions", "issue", "issues",
+                  "problem", "problems", "trouble", "having", "have", "getting", "facing", "experiencing",
+                  "can", "you", "hi", "hello", "hey", "in", "on", "to"}
 
-CLARIFY_REPLIES = {
-    "printing": "Sure, I can help with printing. Which of these fits best?\n"
-                "1. Printing from a lab computer\n"
-                "2. Printing from your own laptop\n"
-                "3. A print job that won't come out",
-    "wifi": "Sure, I can help with Wi-Fi. Which of these fits best?\n"
-            "1. Connecting a new device\n"
-            "2. The Wi-Fi keeps disconnecting\n"
-            "3. You can't sign in to the Wi-Fi",
-    "brightspace": "Sure, I can help with Brightspace. Which of these fits best?\n"
-                   "1. You can't log in to Brightspace\n"
-                   "2. A course is not showing up\n"
-                   "3. Quizzes or the Pulse app",
-    "account": "Sure, I can help with your account. Which of these fits best?\n"
-               "1. You forgot your password\n"
-               "2. Your account is locked\n"
-               "3. MFA or a new phone",
+# Each topic's menu: (intro, [(option shown to the user, question used for the search, articles to use)],
+# optional question to ask instead of "Which of these fits best?").
+# The search question names the topic, so "1" after the Wi-Fi menu finds the Wi-Fi articles,
+# and the article list stops a close-but-wrong article (like guest Wi-Fi) from mixing into the answer.
+CLARIFY_MENUS = {
+    "printing": ("printing", [
+        ("Printing from a lab computer", "How do I print from a lab computer?", ["printing_instruction"]),
+        ("Printing from your own laptop", "How do I print from my own laptop?", ["printing_instruction"]),
+        ("A print job that won't come out", "My print job won't come out of the printer", ["printing_instruction"]),
+    ]),
+    "wifi": ("Wi-Fi", [
+        # students, faculty/staff and guests each connect differently (see wifi_connect and wifi_guest)
+        ("Student (eduroam, or uwinreslife in residence)",
+         "I am a student. Which network do I use on campus (eduroam) and in residence (uwinreslife)? "
+         "Give me the steps to connect my device and the username to use.",
+         ["wifi_connect"]),
+        ("Faculty or staff (uwinsecure)",
+         "I am faculty or staff. How do I connect my device to the uwinsecure Wi-Fi, and what username do I use?",
+         ["wifi_connect"]),
+        ("Guest or visitor without a UWindsor account",
+         "I am a guest visiting the university and I do not have a UWindsor account. "
+         "How do I get on the Wi-Fi with the daily code?",
+         ["wifi_guest"]),
+    ], "Who are you connecting as?"),
+    "brightspace": ("Brightspace", [
+        ("You can't log in to Brightspace", "I can't log in to Brightspace",
+         ["brightspace_login", "brightspace_signin_troubleshooting"]),
+        ("A course is not showing up", "A course is not showing up in Brightspace", ["brightspace_student_faq"]),
+        ("Quizzes or the Pulse app", "Help with quizzes or the Pulse app in Brightspace", ["brightspace_student_faq"]),
+    ]),
+    "account": ("your account", [
+        ("You forgot your password", "I forgot my UWin account password", ["account_password_forgot"]),
+        ("Your account is locked", "My UWin account is locked", ["account_password_forgot"]),
+        ("MFA or a new phone", "Set up MFA or move it to a new phone",
+         ["account_mfa_setup", "account_mfa_authenticator"]),
+    ]),
 }
+
+# search question -> the articles it may use
+OPTION_ARTICLES = {query: files for menu in CLARIFY_MENUS.values() for _, query, files in menu[1]}
+
+MENU_FOLLOW_UP = "Reply with 1, 2 or 3, or describe your problem in your own words."
+
+def _menu_text(intro, options, question="Which of these fits best?"):
+    return ("Sure, I can help with " + intro + ". " + question + "\n"
+            + "\n".join(str(i) + ". " + shown for i, (shown, _, _) in enumerate(options, start=1)))
+
+
+CLARIFY_REPLIES = {topic: _menu_text(*menu) for topic, menu in CLARIFY_MENUS.items()}
+
+# Ways to answer a menu by position: "2", "2.", "option 2", "the second one", "number two"
+CHOICE_WORDS = {"1": 0, "one": 0, "first": 0, "2": 1, "two": 1, "second": 1, "3": 2, "three": 2, "third": 2}
+CHOICE_FILLER = {"option", "number", "no", "the", "please", "i", "pick", "choose", "it's", "its", "is",
+                 "live", "living", "work", "working", "as", "at", "here", "member", "of"}
 
 
 def clarify_reply(message):
@@ -119,6 +156,42 @@ def clarify_reply(message):
     if len(topics) == 1:           # two topics at once ("printing and wifi"): let the model handle it
         return CLARIFY_REPLIES[topics.pop()]
     return None
+
+
+def menu_choice(message, history):
+    """If the bot's last message was a topic menu and the user picked an option ("1", "the second one",
+    or the option's own text), return that option's search question. Otherwise None."""
+    last = None
+    for turn in reversed(history or []):
+        if isinstance(turn, dict) and turn.get("role") == "assistant":
+            last = str(turn.get("content", ""))
+            break
+    topic = next((t for t, reply in CLARIFY_REPLIES.items() if reply == last), None)
+    if topic is None:
+        return None
+    options = CLARIFY_MENUS[topic][1]
+
+    words = words_of(message)
+    picked = {CHOICE_WORDS[w] for w in words if w in CHOICE_WORDS and w != "one"}
+    if not picked and "one" in words:        # "one" means option 1 only on its own ("the second one" = 2)
+        picked = {0}
+    rest = [w for w in words if w not in CHOICE_WORDS and w not in CHOICE_FILLER]
+    if len(picked) == 1 and not rest:
+        return options[picked.pop()][1]
+    # the user typed the option, or words from just one option ("staff", "I'm a student", "keeps disconnecting")
+    detail = [w for w in words if w not in CLARIFY_FILLER and w not in CHOICE_FILLER]
+    matches = [query for shown, query, _ in options if detail and set(detail) <= set(words_of(shown))]
+    if len(matches) == 1:
+        return matches[0]
+    return None
+
+
+def mentions_topic(message):
+    """True if the message names one of our topics ("wifi", "printer", "brightspace", "password" ...)."""
+    words = set(words_of(message))
+    if re.search(r"\bwi[\s-]?fi\b", message.lower()):
+        return True
+    return any(words & topic_words for topic_words in TOPIC_WORDS.values())
 
 
 def out_of_scope_reply():

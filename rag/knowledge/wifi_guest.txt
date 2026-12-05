@@ -3,6 +3,7 @@ Source: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/151749/
 
 ## Who this is for
 Visitors and guests to the University (friends, family, conference attendees) who do not have a UWindsor account can connect to eduroam using a daily code.
+Students, faculty and staff who have a UWinID do NOT need the daily code. They sign in to eduroam with their full UWindsor email and UWinID password instead (see "Connecting Computers and Mobile Devices to University of Windsor Wi-Fi").
 
 ## Getting connected as a guest
 1. Get the daily keyword from the CAW Info Desk, Leddy Library, IT Service Desk or TLC front desk (other locations may also have it).
