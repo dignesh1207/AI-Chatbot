@@ -147,12 +147,24 @@
     box.focus();
   }
 
+  var topics = [];     // filled from /health when the page starts
+
+  // The welcome is shown on screen only. It is not saved and not sent to the model.
   function greet() {
-    addBubble("bot", "Hi! I'm the IT Help Desk assistant. Pick a topic below or describe your problem.");
+    var hour = new Date().getHours();
+    var hello = hour < 12 ? "Good morning" : (hour < 18 ? "Good afternoon" : "Good evening");
+    var list = topics.map(function (t) { return "  \u2022 " + t; }).join("\n");
+    addBubble("bot",
+      hello + "! \ud83d\udc4b Welcome to the IT Help Desk.\n\n" +
+      "I'm a virtual assistant and I can help you with:\n" + list + "\n\n" +
+      "Click a topic above, or type your problem in your own words " +
+      "(for example \"my laptop won't connect to the Wi-Fi\").\n\n" +
+      "Please never share your password, PIN or MFA code with me.");
   }
 
   async function start() {
     var info = await (await fetch("/health")).json();
+    topics = info.topics;
     document.getElementById("topicList").textContent = info.topics.join(", ");
     info.topics.forEach(function (t) {
       var b = document.createElement("button");
@@ -161,7 +173,7 @@
       document.getElementById("topics").appendChild(b);
     });
     messages = loadChat();
-    if (messages.length === 0) greet();
+    greet();
     messages.forEach(function (m) { addBubble(m.role === "user" ? "user" : "bot", m.content); });
   }
 

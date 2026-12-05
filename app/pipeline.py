@@ -45,18 +45,22 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
     if hit:
         reply = fixed("safety", hit["reply"])
     if reply is None:                                 # 2. router: fixed replies, no model
-        for kind, text in (("small_talk", router.history_reply(question)),
-                           ("small_talk", router.small_talk_reply(question)),
-                           ("small_talk", router.clarify_reply(question))):
+        for text, follow_up in ((router.history_reply(question), prompt.DEFAULT_FOLLOW_UP),
+                                (router.small_talk_reply(question), prompt.DEFAULT_FOLLOW_UP),
+                                (router.clarify_reply(question), router.MENU_FOLLOW_UP)):
             if text:
-                reply = fixed(kind, text, prompt.DEFAULT_FOLLOW_UP)
+                reply = fixed("small_talk", text, follow_up)
                 break
     if reply is not None:
         reply["stats"] = {"prompt_tokens": 0, "output_tokens": 0, "seconds": time.time() - start}
         return reply
 
-    chunks = rag.retrieve(question)                   # 3. search
-    if not rag.in_scope(chunks):                      # 4. scope check
+    # an answer to a topic menu ("1", "the second one") becomes that option's full question
+    question = router.menu_choice(question, history) or question
+
+    chunks = rag.retrieve(question, files=router.OPTION_ARTICLES.get(question))   # 3. search
+    # 4. scope check (a message that names one of our topics, like "wifi", is always in scope)
+    if not rag.in_scope(chunks) and not router.mentions_topic(question):
         reply = fixed("out_of_scope", router.out_of_scope_reply())
         reply["stats"] = {"prompt_tokens": 0, "output_tokens": 0, "seconds": time.time() - start}
         return reply
@@ -72,13 +76,17 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
     if failed:
         data = {"answer": "Sorry, something went wrong. Please try again.", "references": [], "follow_up": ""}
 
-    # 6. keep only references to articles we really sent, and add their title and link
-    sent = {}
+    # 6. keep only references to articles we really sent, and add their title and link.
+    #    An article that matched much worse than the best one is dropped (the model tends to cite everything).
+    best = max(c["score"] for c in chunks)
+    sent, close = {}, set()
     for c in chunks:
         sent[prompt.article_id(c)] = {"id": prompt.article_id(c), "title": c["title"], "url": c.get("source", "")}
+        if c["score"] >= best - config.REF_MARGIN:
+            close.add(prompt.article_id(c))
     refs = []
     for ref_id in data.get("references", []):
-        if ref_id in sent and sent[ref_id] not in refs:
+        if ref_id in close and sent[ref_id] not in refs:
             refs.append(sent[ref_id])
 
     # if the model cited nothing, cite the best search result
@@ -86,7 +94,8 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
     text = str(data.get("answer", "")).strip()
     no_info = "don't have" in text.lower() or "do not have" in text.lower()
     if not refs and not failed and not text.endswith("?") and not no_info:
-        refs.append(sent[prompt.article_id(chunks[0])])
+        top = max(chunks, key=lambda c: c["score"])
+        refs.append(sent[prompt.article_id(top)])
 
     reply = {
         "kind": "rag",
