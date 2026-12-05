@@ -70,11 +70,11 @@ CASES = [
     # clarify: the topic buttons and short topic-only messages
     ("I need help with printing", clarify, "printing"),
     ("I need help with wi-fi", clarify, "wifi"),
-    ("I need help with scanning and copying", clarify, "scanning"),
+    ("I need help with brightspace", clarify, "brightspace"),
     ("I need help with account sign-in and password", clarify, "account"),
     ("printing", clarify, "printing"),
     ("wifi help", clarify, "wifi"),
-    ("scanner problem", clarify, "scanning"),
+    ("d2l problem", clarify, "brightspace"),
     ("hi, I need help with my password", clarify, "account"),
     # details present, or more than one topic, goes on to the model
     ("my print job is stuck in the queue", clarify, None),
@@ -82,6 +82,7 @@ CASES = [
     ("wifi keeps disconnecting on my phone", clarify, None),
     ("I can't sign in", clarify, None),
     ("printing and wifi", clarify, None),
+    ("my course is not showing up in brightspace", clarify, None),
     ("", clarify, None),
 
     # guard: someone else's account
