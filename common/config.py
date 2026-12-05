@@ -14,6 +14,7 @@ NUM_CTX = int(os.environ.get("NUM_CTX", "4096"))      # context window we ask Ol
 
 TOP_K = int(os.environ.get("TOP_K", "3"))              # how many article chunks the model gets
 MIN_SCORE = float(os.environ.get("MIN_SCORE", "0.62")) # best chunk below this = out of scope (measured with rag/measure.py)
+REF_MARGIN = float(os.environ.get("REF_MARGIN", "0.05"))  # sources must score within this of the best chunk
 MAX_HISTORY = int(os.environ.get("MAX_HISTORY", "6"))  # earlier messages sent with a question
 
 # The only topics the bot helps with. Shown on the website and in the out-of-scope reply.

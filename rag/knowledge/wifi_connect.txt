@@ -3,6 +3,7 @@ Source: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/51728/C
 
 ## Which user uses what wifi
 The general rule of thumb is that students use eduroam, students living in residence use uwinreslife while in the residence only, and faculty/staff use uwinsecure. 
+Everyone with a UWinID signs in with their full UWindsor email and UWinID password. The daily code is only for guests without a UWindsor account.
 
 ## Connecting To Wi-Fi
 Open Wi-Fi settings on your device and select the network (eduroam/uwinreslife/uwinsecure)

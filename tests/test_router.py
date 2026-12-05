@@ -31,6 +31,34 @@ def clarify(message):
     return reply_name(router.clarify_reply(message))
 
 
+WIFI_MENU = [{"role": "user", "content": "wi-fi"}, {"role": "assistant", "content": router.CLARIFY_REPLIES["wifi"]}]
+PRINT_MENU = [{"role": "assistant", "content": router.CLARIFY_REPLIES["printing"]}]
+
+
+def choice_after_wifi_menu(message):
+    """Which Wi-Fi option (1-3) the message picks after the Wi-Fi menu, or None."""
+    return option_number(router.menu_choice(message, WIFI_MENU), "wifi")
+
+
+def choice_after_print_menu(message):
+    return option_number(router.menu_choice(message, PRINT_MENU), "printing")
+
+
+def choice_without_menu(message):
+    return option_number(router.menu_choice(message, [{"role": "assistant", "content": "Goodbye!"}]), "wifi")
+
+
+def option_number(query, topic):
+    for i, (_, q, _) in enumerate(router.CLARIFY_MENUS[topic][1], start=1):
+        if q == query:
+            return i
+    return None if query is None else "unknown"
+
+
+def topic(message):
+    return router.mentions_topic(message)
+
+
 def guard_kind(message):
     """The kind of safety reply ('security', 'password', 'abuse'), or None if the message is allowed."""
     hit = guard.check(message)
@@ -76,6 +104,8 @@ CASES = [
     ("wifi help", clarify, "wifi"),
     ("d2l problem", clarify, "brightspace"),
     ("hi, I need help with my password", clarify, "account"),
+    ("Hey, i am having issue with wifi", clarify, "wifi"),
+    ("I'm getting a problem with the printer", clarify, "printing"),
     # details present, or more than one topic, goes on to the model
     ("my print job is stuck in the queue", clarify, None),
     ("how do I print from my laptop", clarify, None),
@@ -84,6 +114,35 @@ CASES = [
     ("printing and wifi", clarify, None),
     ("my course is not showing up in brightspace", clarify, None),
     ("", clarify, None),
+
+    # menu answers: a number or the option text after a topic menu
+    ("1", choice_after_wifi_menu, 1),
+    ("2.", choice_after_wifi_menu, 2),
+    ("option 3", choice_after_wifi_menu, 3),
+    ("the second one", choice_after_wifi_menu, 2),
+    ("Student (eduroam, or uwinreslife in residence)", choice_after_wifi_menu, 1),   # clicked/typed in full
+    ("student", choice_after_wifi_menu, 1),
+    ("I'm a student", choice_after_wifi_menu, 1),
+    ("I live in residence", choice_after_wifi_menu, 1),
+    ("I work here as staff", choice_after_wifi_menu, 2),
+    ("my laptop", choice_after_wifi_menu, None),
+    ("staff", choice_after_wifi_menu, 2),
+    ("faculty", choice_after_wifi_menu, 2),
+    ("I am a guest", choice_after_wifi_menu, 3),
+    ("visitor", choice_after_wifi_menu, 3),
+    ("won't come out", choice_after_print_menu, 3),
+    ("3", choice_after_print_menu, 3),
+    ("1", choice_without_menu, None),               # no menu before it: nothing to pick from
+    ("1 and 2", choice_after_wifi_menu, None),
+    ("4", choice_after_wifi_menu, None),
+    ("my laptop is new", choice_after_wifi_menu, None),
+
+    # naming a topic keeps a message in scope even with a low search score
+    ("Hey, i am having issue with wifi", topic, True),
+    ("my wi fi is slow", topic, True),
+    ("the printer jammed", topic, True),
+    ("Hi i am hungry", topic, False),
+    ("who won the hockey game", topic, False),
 
     # guard: someone else's account
     ("my friend's account is locked", guard_kind, None),
