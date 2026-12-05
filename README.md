@@ -1,6 +1,6 @@
 # IT Help Desk Bot (Tier 1) - local RAG chatbot
 
-A local chatbot for common Tier 1 IT questions: printing, Wi-Fi, scanning and copying, account sign-in and password.
+A local chatbot for common Tier 1 IT questions: printing, Wi-Fi, Brightspace, account sign-in and password.
 Runs fully on your computer with Ollama. No external APIs, no paid services.
 
 ## Quick start
@@ -40,20 +40,14 @@ Every reply has the same shape:
 | `common/config.py` | All settings (model, TOP_K, MIN_SCORE, history length, topics) |
 | `common/ollama_client.py` | Talks to Ollama: embeddings and chat with an optional JSON schema |
 | `common/prompt.py` | System prompt, JSON schema, how articles are labelled |
-| `rag/knowledge/` | Articles as `.txt` (the `*_sample.txt` files are placeholders with made-up content) |
+| `rag/knowledge/` | Articles as `.txt`, taken from public UWindsor help pages (see "Article format") |
 | `rag/build_index.py` | Articles -> chunks -> embeddings -> `rag/index.json` |
-| `rag/retrieve.py` | Finds the best chunks and decides if a question is in scope |
+| `rag/retrieve.py` | Hybrid search (BM25 + embeddings) and the in-scope check |
+| `rag/measure.py` | Measures MIN_SCORE and the top-k hit rate |
 | `eval/run_eval.py` | Plain model vs our bot on `eval/test_prompts.json` |
-| `eval/param_test.py` | Parameter experiment (to do) |
+| `eval/param_test.py` | Parameter experiment |
 | `tests/smoke_test.py` | End-to-end checks |
 | `tests/mock_ollama.py` | Fake Ollama for testing without a model |
-
-## Still to build (marked `TODO` in the code)
-- `app/router.py`: `history_reply`, `small_talk_reply`, `clarify_reply`
-- `rag/retrieve.py`: hybrid search (BM25 + embeddings)
-- `common/config.py`: measure the real `MIN_SCORE`
-- `eval/param_test.py`: the parameter experiment
-- Real articles in `rag/knowledge/` (then delete the `*_sample.txt` files) and real test questions
 
 ## Testing without a model
 ```
