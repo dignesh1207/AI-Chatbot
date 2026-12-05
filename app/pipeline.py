@@ -26,6 +26,17 @@ def clean_history(history):
     return result
 
 
+def search_text(question, history):
+    """Multi-turn: a short message like "it still doesn't work" is searched together with
+    the previous user message, so the search still finds the right topic."""
+    if len(question.split()) >= 6:
+        return question
+    for turn in reversed(clean_history(history)):
+        if turn["role"] == "user":
+            return turn["content"] + " " + question
+    return question
+
+
 def answer(question, history=None, model=None, temperature=None, plain=False):
     """Run one message through the bot. Returns the reply dict plus 'stats'.
 
@@ -56,9 +67,13 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
         return reply
 
     # an answer to a topic menu ("1", "the second one") becomes that option's full question
-    question = router.menu_choice(question, history) or question
+    menu = router.menu_choice(question, history)
+    question = menu or question
+    # multi-turn: a short follow-up is searched with the previous user message
+    # (not for menu answers; the model still gets the question unchanged)
+    search = question if menu else search_text(question, history)
 
-    chunks = rag.retrieve(question, files=router.OPTION_ARTICLES.get(question))   # 3. search
+    chunks = rag.retrieve(search, files=router.OPTION_ARTICLES.get(question))   # 3. search
     # 4. scope check (a message that names one of our topics, like "wifi", is always in scope)
     if not rag.in_scope(chunks) and not router.mentions_topic(question):
         reply = fixed("out_of_scope", router.out_of_scope_reply())
