@@ -68,7 +68,8 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
     data, stats = ollama_client.chat_json(model, messages, prompt.REPLY_SCHEMA, temperature)
     if data is None:                                  # invalid JSON: try once more
         data, stats = ollama_client.chat_json(model, messages, prompt.REPLY_SCHEMA, temperature)
-    if data is None:
+    failed = data is None
+    if failed:
         data = {"answer": "Sorry, something went wrong. Please try again.", "references": [], "follow_up": ""}
 
     # 6. keep only references to articles we really sent, and add their title and link
@@ -81,10 +82,10 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
             refs.append(sent[ref_id])
 
     # if the model cited nothing, cite the best search result
-    # (but not when it asks a question or says it has no information)
+    # (but not when it asks a question, says it has no information, or the model failed)
     text = str(data.get("answer", "")).strip()
     no_info = "don't have" in text.lower() or "do not have" in text.lower()
-    if not refs and not text.endswith("?") and not no_info:
+    if not refs and not failed and not text.endswith("?") and not no_info:
         refs.append(sent[prompt.article_id(chunks[0])])
 
     reply = {

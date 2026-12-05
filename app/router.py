@@ -73,7 +73,7 @@ def small_talk_reply(message):
 TOPIC_WORDS = {
     "printing": {"print", "printing", "printer", "printers"},
     "wifi": {"wifi", "wi-fi", "wireless"},
-    "scanning": {"scan", "scanning", "scanner", "copy", "copying", "copies", "copier", "photocopy"},
+    "brightspace": {"brightspace", "d2l"},
     "account": {"account", "sign", "sign-in", "signin", "login", "log-in", "password", "passwords"},
 }
 
@@ -91,10 +91,10 @@ CLARIFY_REPLIES = {
             "1. Connecting a new device\n"
             "2. The Wi-Fi keeps disconnecting\n"
             "3. You can't sign in to the Wi-Fi",
-    "scanning": "Sure, I can help with scanning and copying. Which of these fits best?\n"
-                "1. Scanning a document to your email\n"
-                "2. Making copies\n"
-                "3. An error on the scanner",
+    "brightspace": "Sure, I can help with Brightspace. Which of these fits best?\n"
+                   "1. You can't log in to Brightspace\n"
+                   "2. A course is not showing up\n"
+                   "3. Quizzes or the Pulse app",
     "account": "Sure, I can help with your account. Which of these fits best?\n"
                "1. You forgot your password\n"
                "2. Your account is locked\n"
