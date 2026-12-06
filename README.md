@@ -36,7 +36,7 @@ Every reply has the same shape:
 | `app/pipeline.py` | Runs the steps in order and builds the reply |
 | `app/guard.py` | Safety replies: shared passwords, phishing, someone else's account |
 | `app/router.py` | Fixed replies without the model: small talk, history, vague topics, out of scope |
-| `app/static/index.html` | Chat page: About, topic buttons, browser memory (24 h), Clear and Download |
+| `app/static/index.html` | Chat page: About, topic buttons, chat kept until the tab is closed, Clear and Download |
 | `common/config.py` | All settings (model, TOP_K, MIN_SCORE, history length, topics) |
 | `common/ollama_client.py` | Talks to Ollama: embeddings and chat with an optional JSON schema |
 | `common/prompt.py` | System prompt, JSON schema, how articles are labelled |
