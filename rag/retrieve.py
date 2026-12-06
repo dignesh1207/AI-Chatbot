@@ -93,7 +93,7 @@ def bm25_scores(question):
 
 # ---------- hybrid search ----------
 
-def retrieve(question, k=None, hybrid=True, files=None):
+def retrieve(question, k=None, hybrid=True, files=None, exclude=None, topic=None):
     """Return the k best chunks.
 
     Each chunk has:
@@ -103,6 +103,8 @@ def retrieve(question, k=None, hybrid=True, files=None):
       scope_score  best cosine over the WHOLE index, used by in_scope()
     hybrid=False ranks by cosine only (used to compare in rag/measure.py).
     files: optional list of article names (e.g. ["wifi_connect"]); only their chunks are returned.
+    exclude: optional list of article names whose chunks are never returned.
+    topic: optional topic (printing, wifi, brightspace, account); only articles whose name starts with it.
     """
     if k is None:
         k = config.TOP_K
@@ -133,6 +135,10 @@ def retrieve(question, k=None, hybrid=True, files=None):
 
     if files:
         scored = [c for c in scored if c["file"].replace(".txt", "") in files]
+    if exclude:
+        scored = [c for c in scored if c["file"].replace(".txt", "") not in exclude]
+    if topic:
+        scored = [c for c in scored if c["file"].startswith(topic + "_")]
     scored.sort(key=lambda c: c["rrf"], reverse=True)
     return scored[:k]
 

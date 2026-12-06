@@ -83,16 +83,30 @@ CLARIFY_FILLER = {"i", "i'm", "im", "am", "is", "are", "need", "needs", "help", 
                   "problem", "problems", "trouble", "having", "have", "getting", "facing", "experiencing",
                   "can", "you", "hi", "hello", "hey", "in", "on", "to"}
 
+# An option whose question starts with SUBMENU opens another menu instead of searching.
+SUBMENU = "MENU:"
+
 # Each topic's menu: (intro, [(option shown to the user, question used for the search, articles to use)],
 # optional question to ask instead of "Which of these fits best?").
 # The search question names the topic, so "1" after the Wi-Fi menu finds the Wi-Fi articles,
 # and the article list stops a close-but-wrong article (like guest Wi-Fi) from mixing into the answer.
 CLARIFY_MENUS = {
+    # printing: first where (Leddy or Law Library), then for Leddy how (own device or public workstation)
     "printing": ("printing", [
-        ("Printing from a lab computer", "How do I print from a lab computer?", ["printing_instruction"]),
-        ("Printing from your own laptop", "How do I print from my own laptop?", ["printing_instruction"]),
-        ("A print job that won't come out", "My print job won't come out of the printer", ["printing_instruction"]),
-    ]),
+        ("Leddy Library (students and the public)", SUBMENU + "printing_leddy", None),
+        ("Law Library",
+         "How do I print at the Law Library? Who can print there, how do I print from a workstation "
+         "or from my own device, and how much does it cost?",
+         ["printing_law_library"]),
+    ], "Where do you want to print?"),
+    "printing_leddy": ("printing at Leddy Library", [
+        ("From your own laptop, tablet or phone (cloud printing)",
+         "How do I print at Leddy Library from my own laptop, tablet or phone with cloud printing? Give me the steps.",
+         ["printing_instruction"]),
+        ("From a public computer (workstation) at Leddy Library",
+         "How do I print from a public workstation at Leddy Library? Give me the steps.",
+         ["printing_instruction"]),
+    ], "How do you want to print?"),
     "wifi": ("Wi-Fi", [
         # students, faculty/staff and guests each connect differently (see wifi_connect and wifi_guest)
         ("Student (eduroam, or uwinreslife in residence)",
@@ -111,20 +125,43 @@ CLARIFY_MENUS = {
         ("You can't log in to Brightspace", "I can't log in to Brightspace",
          ["brightspace_login", "brightspace_signin_troubleshooting"]),
         ("A course is not showing up", "A course is not showing up in Brightspace", ["brightspace_student_faq"]),
-        ("Quizzes or the Pulse app", "Help with quizzes or the Pulse app in Brightspace", ["brightspace_student_faq"]),
+        ("Assignments, quizzes or grades", SUBMENU + "brightspace_coursework", None),
     ]),
+    "brightspace_coursework": ("your Brightspace coursework", [
+        ("Submitting an assignment (or Turnitin)",
+         "Where is the guide for submitting an assignment in Brightspace, how do I know my submission went through, "
+         "and how does Turnitin work?",
+         ["brightspace_student_faq"]),
+        ("Taking a quiz or test",
+         "How do I take a quiz in Brightspace, and how do I get another attempt?",
+         ["brightspace_student_faq"]),
+        ("Seeing your grades or feedback",
+         "How do I see my grades and my instructor's feedback in Brightspace?",
+         ["brightspace_student_faq"]),
+    ], "What do you need help with?"),
     "account": ("your account", [
         ("You forgot your password", "I forgot my UWin account password", ["account_password_forgot"]),
         ("Your account is locked", "My UWin account is locked", ["account_password_forgot"]),
-        ("MFA or a new phone", "Set up MFA or move it to a new phone",
-         ["account_mfa_setup", "account_mfa_authenticator"]),
+        ("MFA (setup, a new phone, or sign-in methods)", SUBMENU + "account_mfa", None),
     ]),
+    "account_mfa": ("multi-factor authentication (MFA)", [
+        ("Setting it up for the first time (\"More information required\")",
+         "How do I set up MFA for the first time with Microsoft Authenticator? Give me the steps.",
+         ["account_mfa_setup", "account_mfa_authenticator"]),
+        ("You got a new phone or lost your phone",
+         "I got a new phone or lost my phone. How do I move Microsoft Authenticator to the new phone, "
+         "or get my MFA reset?",
+         ["account_mfa_new_phone"]),
+        ("Add, change or remove a sign-in method",
+         "How do I add, change or remove an MFA sign-in method?",
+         ["account_mfa_new_phone"]),
+    ], "What do you need help with?"),
 }
 
 # search question -> the articles it may use
-OPTION_ARTICLES = {query: files for menu in CLARIFY_MENUS.values() for _, query, files in menu[1]}
+OPTION_ARTICLES = {query: files for menu in CLARIFY_MENUS.values() for _, query, files in menu[1] if files}
 
-MENU_FOLLOW_UP = "Reply with 1, 2 or 3, or describe your problem in your own words."
+MENU_FOLLOW_UP = "Reply with the number of your choice, or describe your problem in your own words."
 
 def _menu_text(intro, options, question="Which of these fits best?"):
     return ("Sure, I can help with " + intro + ". " + question + "\n"
@@ -177,7 +214,9 @@ def menu_choice(message, history):
         picked = {0}
     rest = [w for w in words if w not in CHOICE_WORDS and w not in CHOICE_FILLER]
     if len(picked) == 1 and not rest:
-        return options[picked.pop()][1]
+        n = picked.pop()
+        return options[n][1] if n < len(options) else None     # "3" on a two-option menu
+
     # the user typed the option, or words from just one option ("staff", "I'm a student", "keeps disconnecting")
     detail = [w for w in words if w not in CLARIFY_FILLER and w not in CHOICE_FILLER]
     matches = [query for shown, query, _ in options if detail and set(detail) <= set(words_of(shown))]
@@ -186,12 +225,58 @@ def menu_choice(message, history):
     return None
 
 
-def mentions_topic(message):
-    """True if the message names one of our topics ("wifi", "printer", "brightspace", "password" ...)."""
+# More words that only come up in questions about our topics. A message with one of these (or a topic word)
+# is always in scope; a message without them needs a high search score (config.MIN_SCORE).
+# Common typos are included, because a typo also lowers the search score.
+SCOPE_WORDS = {
+    "printing": {"printout", "printouts", "prints", "printed", "copies", "photocopy", "printng", "priting",
+                 "printr", "printor", "a4", "toner", "scan", "scanner", "scanning", "copier", "photocopier",
+                 "uwincard"},
+    "wifi": {"eduroam", "uwinreslife", "uwinsecure", "internet", "online", "network", "connect", "connecting",
+             "connection", "disconnect", "disconnecting", "disconnects", "wfi", "wify", "wiif", "wiifi"},
+    "brightspace": {"brightspce", "brighspace", "brightpsace", "pulse", "quiz", "quizzes", "turnitin",
+                    "assignment", "assignments"},
+    "account": {"uwinid", "uwin", "mfa", "authenticator", "2fa", "two-factor", "factor", "passkey", "passkeys", "email", "passcode",
+                "pasword", "passwrod", "passowrd", "log", "logging", "logged", "signing", "signed", "aadsts90014", "locked", "unlock", "office", "outlook"},
+}
+
+
+def topics_in(message):
+    """The topics a message names, e.g. {"wifi"} for "my eduroam keeps dropping"."""
     words = set(words_of(message))
+    found = {t for t in TOPIC_WORDS if words & (TOPIC_WORDS[t] | SCOPE_WORDS[t])}
     if re.search(r"\bwi[\s-]?fi\b", message.lower()):
-        return True
-    return any(words & topic_words for topic_words in TOPIC_WORDS.values())
+        found.add("wifi")
+    return found
+
+
+def mentions_topic(message):
+    """True if the message names one of our topics ("wifi", "printout", "eduroam", "mfa" ...)."""
+    return bool(topics_in(message))
+
+
+# Words that show a short message continues the previous question ("that didn't work", "what about android").
+FOLLOW_UP_WORDS = {
+    "didn't", "didnt", "doesn't", "doesnt", "don't", "dont", "won't", "wont", "can't", "cant", "not", "no",
+    "still", "same", "again", "error", "errors", "fail", "fails", "failed", "failing", "work", "works",
+    "working", "worked", "help", "helped", "next", "nothing", "wrong", "happens", "happened", "about",
+    "that", "this", "there", "then", "cost", "android", "iphone", "ipad", "mac", "windows", "phone", "laptop",
+}
+
+
+def is_follow_up(message):
+    """True if a short message sounds like it continues the previous question, so it is searched together
+    with it. "i am hungry" or "who won the game" are not: they stay off-topic on their own."""
+    return bool(set(words_of(message)) & FOLLOW_UP_WORDS)
+
+
+def excluded_articles(message):
+    """Articles a free-text question must not use. Printing questions mean Leddy Library (the main library,
+    open to the public) unless they mention the Law Library, so the Law Library article is left out;
+    otherwise its different prices and steps get mixed into Leddy answers."""
+    if "law" in words_of(message):
+        return None
+    return ["printing_law_library"]
 
 
 def out_of_scope_reply():

@@ -7,16 +7,50 @@ You cannot change your password in Brightspace, because Brightspace uses your UW
 
 ## Can't find or see a course
 To find your courses, use the course selector at the top of the page. D2L's guide "Navigating Brightspace" explains it: https://community.d2l.com/brightspace/kb/articles/18103-navigate-brightspace-and-find-your-course
-Courses close automatically when a new term begins (January 1, May 1 and September 1), so you will no longer see last term's courses. An instructor may close a course earlier or keep it open longer.
+If a course from last term disappeared, that is normal: courses close automatically when a new term begins (January 1, May 1 and September 1), so you will no longer see last term's courses. An instructor may close a course earlier or keep it open longer.
 To get course materials after a course has closed, contact your instructor. They can open the course site again or send you the materials.
-If you see duplicate courses, submit a ticket at https://www.uwindsor.ca/brightspace/ticket and include the course code that should be removed.
+If the same course shows up twice (duplicate courses), submit a ticket at https://www.uwindsor.ca/brightspace/ticket and include the course code that should be removed.
 
 ## Brightspace Pulse mobile app
-Brightspace Pulse is the mobile app for Brightspace, available on Google Play and the App Store. It sends you course notifications on the go. Do not use it for quizzes or assignments, because the app has limitations. Use a web browser instead (Safari on iPhone, Chrome on Android).
+Brightspace Pulse is the mobile app for Brightspace, available on Google Play and the App Store. It sends you course notifications on the go, and you can see your grades in it. Do not use it for quizzes or assignments, because the app has limitations. Use a web browser instead (Safari on iPhone, Chrome on Android).
 For problems with the app, see D2L's troubleshooting guide: https://community.d2l.com/brightspace/kb/articles/33750-troubleshooting-brightspace-pulse
 
 ## Supported web browsers
 Brightspace supports current versions of Chrome, Firefox, Edge and Safari. Internet Explorer will not work. See D2L's browser requirements: https://community.d2l.com/brightspace/kb/articles/5663-browser-support
 
+## What is Brightspace and how do I learn to use it
+Brightspace is UWindsor's online learning system (LMS). You use it to get class materials, talk with your instructors, submit assignments, see your grades and see what to do next.
+Intro video "D2L Brightspace Basics for Students" (also shows how to navigate Brightspace): https://www.uwindsor.ca/itservices/talks/d2l-brightspace-basics-students
+Video playlist on using Brightspace: https://www.youtube.com/playlist?list=PLxHabmZzFY6mtggGZAitZ61kmpS-pMIaM
+To log out, follow D2L's guide: https://documentation.brightspace.com/EN/learners/learner_log_out.htm
+To edit your profile, picture and notification settings: https://documentation.brightspace.com/EN/learners/learner_change_personal_settings.htm
+
+## Assignments and submissions
+UWindsor does not list the submission steps itself: to submit an assignment, follow D2L's guide "Submit and manage assignments": https://community.d2l.com/brightspace/kb/articles/18122-submit-and-manage-assignments (for group assignments: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/ArticleDet?ID=151587).
+Yes, you can delete a submission and submit again, if the assignment allows it (see "Edit or delete an assignment submission" in the same D2L guide).
+After you submit, Brightspace emails a confirmation to your UWindsor Outlook account. That email is how you know your submission went through.
+
+## Quizzes and tests
+To take a quiz, open it from your course content or the Quizzes tool and follow D2L's guide: https://community.d2l.com/brightspace/kb/articles/18113-using-the-quizzes-tool#take-a-quiz
+Take quizzes in a web browser, not the Pulse app.
+To get another quiz attempt, contact your instructor. Only your instructor can give you another attempt.
+Brightspace cannot proctor (supervise) quizzes or tests.
+Tips for online tests: https://www.uwindsor.ca/brightspace/sites/uwindsor.ca.brightspace/files/test_best_practices_for_students.docx
+
+## Grades and class progress
+To see your grades, open your course and go to Grades: https://community.d2l.com/brightspace/kb/articles/22391-view-your-grades
+To see feedback and rubrics from your instructor: https://community.d2l.com/brightspace/kb/articles/34634-review-feedback-and-rubrics
+To see your progress in a course, use the Class Progress tool: https://community.d2l.com/brightspace/kb/articles/22389-view-course-progress-with-the-class-progress-tool
+
+## Turnitin
+Turnitin is a similarity checker. It highlights text that matches other sources; it does not decide whether work is plagiarised, and it does not grade your work. Your instructor gives the grade.
+If Turnitin is turned on for an assignment, your work goes to Turnitin automatically when you submit. Look for the Turnitin icon next to the assignment name, or the line "This assignment will be submitted to Turnitin".
+You cannot check your similarity report before you submit; it is only available after you submit.
+Guide to the similarity report: https://www.turnitin.com/papers/understanding-the-turnitin-similarity-report-student-guide
+
+## Email, messages and discussions
+To email classmates or your instructor, use the Classlist (https://community.d2l.com/brightspace/kb/articles/33718-find-and-contact-others-in-your-course-with-classlist) or the Email tool (https://community.d2l.com/brightspace/kb/articles/33712-email-others-using-the-email-tool).
+To post in Discussions: https://community.d2l.com/brightspace/kb/articles/33711-communicate-with-others-using-discussions
+
 ## Getting help
-To report a Brightspace problem, open a Brightspace ticket at https://uwindsor.teamdynamix.com/TDClient/1975/Portal/Requests/ServiceDet?ID=52423
+For course content, deadlines, quiz attempts or grades, contact your instructor. To report a Brightspace technical problem, open a Brightspace ticket at https://uwindsor.teamdynamix.com/TDClient/1975/Portal/Requests/ServiceDet?ID=52423

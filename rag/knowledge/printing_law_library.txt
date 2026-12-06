@@ -1,0 +1,42 @@
+# Printing at the Law Library (Don & Gail Rodzik Law Library)
+Source: https://www.uwindsor.ca/law/library/397/printing-and-copying
+
+## Who can print at the Law Library
+The Law Library is in the Law Building; its entrance is on the main level. Members of the legal profession and the general public are welcome to use the Law Library.
+Visitors without a UWin card can buy a Guest Photocopy / Printing Card at the Law Library front desk ($1 for the card, plus $2, $5 or $10 of credit). Guest cards can be topped up at Leddy Library or at the UWin Card Office (CAW Student Centre, lower level).
+The Law Library computer labs (Lab A and Lab B) are for law students only.
+
+## How to print from a Law Library workstation
+1. Find an open computer workstation on the first floor of the Law Library.
+2. Sign in with your UWinID and password. Have your phone with you for MFA.
+3. Open your file (from a USB flash drive, Microsoft Office, Google Drive or another cloud storage service) and choose Print.
+4. Print to "Law-Black and White" or "Law-Colour".
+5. Name your print job with the last six digits of your student number.
+6. At the Law Library print station, swipe your UWin card to pay and release your print job.
+When you are finished, sign out of all accounts and take your USB drive.
+
+## How to print at the Law Library from your own laptop, tablet or phone (cloud printing)
+1. Go to the cloud printing website: https://uwindsor.goprint.cloud/
+2. Choose "Main Campus" as the campus.
+3. Choose the printer "Law Library Black & White" or "Law Library Colour".
+4. Click "Upload A Document" and enter a release ID: the last six digits of your student number. Click Continue.
+5. Add your file (browse for it, enter a web address, or drag and drop it). For double-sided printing, click Additional Settings and choose Duplex (each side is charged).
+6. Click Submit.
+7. Go to the Law Library in person. At the print release unit by the two copy machines, swipe your UWin card and follow the prompts. Your job prints on the nearest copier.
+Cloud printing cannot handle print jobs of more than 100 pages, so split large documents into smaller jobs.
+
+## Law Library printing cost
+Black and white printing at the Law Library: $0.10 per page.
+Colour printing at the Law Library: $0.30 per page.
+Photocopies at the Law Library: $0.10 per page. Scan to email is free.
+Pay with your UWin student card. You can add money to your card with the GET mobile app (https://www.uwindsor.ca/uwincard/325/get-mobile-app), which also shows your balance.
+
+## Scanning to email at the Law Library
+Scanning to email is free.
+1. At the Law Library, swipe your UWin card at the print release unit by the copier.
+2. Use the copier to scan your document to your email.
+3. If the scan is not in your inbox, check your spam folder.
+
+## Law Library printing troubleshooting
+If the print station says "No Print Jobs available", the printer is probably having trouble with the document's margins. Print the file to "Microsoft Print To PDF", then print that new PDF to the Law Library printer. Law Library staff can help.
+For other questions, email the Law Library at lawcirc@uwindsor.ca.

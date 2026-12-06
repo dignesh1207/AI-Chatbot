@@ -1,20 +1,56 @@
-# Connecting Computers and Mobile Devices to University of Windsor Wi-Fi (eduroam)
+# Connecting Computers and Mobile Devices to University of Windsor Wi-Fi (eduroam, uwinreslife, uwinsecure)
 Source: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/51728/Connecting-Computers-and-Mobile-Devices-to-University-of-Windsor-Wi-Fi
 
 ## Which user uses what wifi
-The general rule of thumb is that students use eduroam, students living in residence use uwinreslife while in the residence only, and faculty/staff use uwinsecure. 
-Everyone with a UWinID signs in with their full UWindsor email and UWinID password. The daily code is only for guests without a UWindsor account.
+The general rule of thumb is that students use eduroam, students living in residence use uwinreslife while in the residence only, and faculty/staff use uwinsecure.
+eduroam is for students, researchers and educators from UWindsor and other universities. uwinreslife gives students in residence unrestricted internet, like a home internet provider. uwinsecure is for faculty and staff and works like the wired network, including access to campus systems and printers.
+The username is different on each network: on eduroam you sign in with your full UWindsor email (example@uwindsor.ca); on uwinreslife and uwinsecure you sign in with your UWinID only (everything before @uwindsor.ca). The password is always your UWinID password.
+The daily code is only for guests without a UWindsor account.
+If you need help finding the Wi-Fi settings on your device, bring the device to the IT Service Desk in the University Computer Centre.
 
-## Connecting To Wi-Fi
-Open Wi-Fi settings on your device and select the network (eduroam/uwinreslife/uwinsecure)
-If you are not prompted to enter any information, forget the network on the device and try connecting again.
-Depending on your device you will be prompted for different settings (may need to tap on advanced setting for Android). Here is the list of all possibilities. Fill in any you see (Most computers will only ask for Username and Password).
+## Students: connecting to eduroam Wi-Fi
+1. Open Wi-Fi settings on your device and select the "eduroam" network.
+2. If you are not prompted to enter any information, forget the network on the device and try connecting again.
+3. Fill in whichever of these settings your device asks for (most computers only ask for Username and Password; on Android you may need to tap Advanced settings):
 EAP method: PEAP
 Phase 2 authentication: MSCHAPV2
 CA certificate: Use System Certificates (or choose "Do not validate" if this is not an option)
 Domain: uwindsor.ca
-Identity (username): Your full UWindsor email (example@uwindsor.ca)
-Anonymous identity: Your full UWindsor email (example@uwindsor.ca)
-Password: Your UWinID password
-If prompted to trust a certificate after signing in (mainly iPhone) tap trust.
+Identity (username): your full UWindsor email (example@uwindsor.ca)
+Anonymous identity: your full UWindsor email (example@uwindsor.ca)
+Password: your UWinID password
+4. If you are asked to trust a certificate after signing in (mainly on iPhone), tap Trust.
 
+## Students in residence: connecting to uwinreslife Wi-Fi
+1. Open Wi-Fi settings on your device and select the "uwinreslife" network (it works only in residence).
+2. If you are not prompted to enter any information, forget the network on the device and try connecting again.
+3. Fill in whichever of these settings your device asks for:
+EAP method: PEAP
+Phase 2 authentication: MSCHAPV2
+CA certificate: Use System Certificates (or choose "Do not validate" if this is not an option)
+Domain: uwindsor.ca
+Identity (username): your UWinID only (everything before @uwindsor.ca)
+Anonymous identity: your UWinID only (everything before @uwindsor.ca)
+Password: your UWinID password
+4. If you are asked to trust a certificate after signing in (mainly on iPhone), tap Trust.
+Rodzik Hall has its own internet connection, separate from the rest of campus. See the Rodzik Hall Wi-Fi FAQ: https://www.uwindsor.ca/residence/sites/uwindsor.ca.residence/files/rodzik_hall_residence_wifi_internet_faq.pdf
+
+## Faculty and staff: connecting to uwinsecure Wi-Fi
+1. Open Wi-Fi settings on your device and select the "uwinsecure" network.
+2. If you are not prompted to enter any information, forget the network on the device and try connecting again.
+3. Fill in whichever of these settings your device asks for:
+EAP method: PEAP
+Phase 2 authentication: MSCHAPV2
+CA certificate: Use System Certificates (or choose "Do not validate" if this is not an option)
+Domain: uwindsor.ca
+Identity (username): your UWinID only (everything before @uwindsor.ca)
+Anonymous identity: your UWinID only (everything before @uwindsor.ca)
+Password: your UWinID password
+4. If you are asked to trust a certificate after signing in (mainly on iPhone), tap Trust.
+
+## How to forget the Wi-Fi network and reconnect (for example after changing your password)
+Windows: click the internet icon at the bottom right, right-click the network (eduroam, uwinsecure or uwinreslife) and click Forget. Then click the network, click Connect and sign in again with your new password.
+Mac: click the Wi-Fi icon in the menu bar and open Network Preferences (or Wi-Fi Settings). Unlock with your computer password if asked, select Wi-Fi, click Advanced, select the network under Network Name and click the minus (-) button to forget it. Then pick the network again and sign in with your new password.
+iPhone: open Settings, tap Wi-Fi, tap the (i) next to the network, tap "Forget This Network" and confirm. Then tap the network and sign in again with your UWindsor username and UWinID password (see the settings for your network).
+Android: open Settings, tap Internet (or Wi-Fi), tap and hold the network and tap Forget. Then tap the network and sign in again with your UWindsor username and UWinID password (see the settings for your network).
+Full guide: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/145183/How-to-forget-Wi-Fi-on-your-device-and-reconnect-to-Wi-Fi

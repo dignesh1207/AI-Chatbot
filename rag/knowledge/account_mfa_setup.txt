@@ -4,11 +4,18 @@ Source: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/94581/H
 ## Purpose of MFA
 When you sign in to your UWin Account for the first time (or after your MFA settings were reset), you will be guided through a short setup process to set up for multi-factor authentication (MFA). After entering your username and password, you will be prompted to provide additional security information by selecting and registering an authentication method, such as the Microsoft Authenticator app, passkeys, or another available option.
 
-## Setting up MFA
+## Setting up MFA (the "More information required" message)
+If you see "More information required" the first time you sign in, that is the start of MFA setup: click Next and follow the steps below.
 You must complete this step before gaining full access to your account. The setup process is designed to be simple and only takes a few minutes, helping ensure your account is protected from unauthorized access from the very beginning.
 In your browser, go to: https://office.com and click Sign in.
 Enter your Microsoft Work/School Account email address yourUWinID@uwindsor.ca and password
 After signing in, you may see a message "More information required” - click Next.
 MFA Setup will start and a “Keep your account secure” screen will appear. Click Next to begin setup.
 You will be prompted to download and install the Microsoft Authenticator app on your mobile device (smartphone or tablet).
-If you choose to continue with Microsoft Authenticator, click next. Otherwise, you can use a different authenticator by clicking Setup a different authentication app and follow the instructions on screen. If you do not prefer to use mobile devices for MFA, contact the service desk and request a Temporary Access Pass (TAP). Then you can follow the instructions for FIDO2 Security Keys for Windows to set up an alternative authentication method.
+At this point you have three choices:
+Option 1 (recommended): Microsoft Authenticator. Click Next and follow "How to download and set up Microsoft Authenticator on your mobile device".
+Option 2: a different authenticator app. Click "Setup a different authentication app" and follow the instructions on screen.
+Option 3: no mobile device. If you cannot or do not want to use a phone or tablet for MFA, contact the IT Service Desk (519-253-3000 ext. 4440) and ask for a Temporary Access Pass (TAP). Then follow "FIDO2 Security Keys for Windows" (https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/151299/FIDO2-Security-Keys-for-Windows) to set up a security key instead.
+
+## After the initial setup
+Once MFA is set up you can add a passkey or another backup method from the Security info page at https://myprofile.microsoft.com (see "Add, change or remove an MFA method"). Setting up more than one method means you are not locked out if you lose your phone.

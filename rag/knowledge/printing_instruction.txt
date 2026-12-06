@@ -1,43 +1,50 @@
 # Printing at Leddy Library
 Source: https://leddy.uwindsor.ca/library-computing/print-copy
 
-## How to print on workstation
-Printing and photocopying is available on the library's first floor.
-Find an open computer workstation on the first floor of the Main Building.
-Locate the computer Station Print ID as labeled on the desktop wallpaper once you've logged onto the machine.
-Have your files ready on a USB flash drive or access them online from Microsoft Office, Google Drive or another cloud storage service.
-Print your file(s) to one of the printers:
-Leddy Main - Monochrome (black and white)
-Leddy Main - Colour
-Go to the print station located just east of the elevators on the 1st floor.
-At the monitors, find and select the Station Print ID as noted. Select the file(s) you want to print, and follow the on-screen instructions to print.
-Swipe your print card through the card reader with the stripe toward the light, to deduct the cost of the print from your account. A notification message will appear with the location of the printer where your print job was sent.
-When you're finished printing, make sure you sign-out of all accounts and remember to take your USB drive. This will ensure that no one will be able to access your files or accounts.
+## Who can print at Leddy Library
+Leddy Library printing is open to students and to the public (library patrons). Printing and photocopying is available on the library's first floor. You can print from a public workstation in the library, or from your own laptop, tablet or phone with cloud printing.
 
-## How to print cloud
-Printing and photocopying is available on the library's first floor.
-Connect to the Cloud Printing Website.
-Select the "Main Campus" as the printer location.
-Select the "Leddy Library" printer.
-Click "Upload A Document"
-Enter a Print ID for Job (This ID is what shows up on the print station).
-Upload your document and slick submit.
-Go to the print station located just east of the elevators on the 1st floor.
-At the monitors, find and select the Station Print ID as noted. Select the file(s) you want to print, and follow the on-screen instructions to print.
-Swipe your print card through the card reader with the stripe toward the light, to deduct the cost of the print from your account. A notification message will appear with the location of the printer where your print job was sent.
-When you're finished printing, make sure you sign-out of all accounts and remember to take your USB drive. This will ensure that no one will be able to access your files or accounts.
+## How to print from a Leddy Library public workstation
+1. Log in to an open public workstation on the first floor of the library (Main Building). Note the Station Print ID shown on the desktop wallpaper.
+2. Open your file (from a USB flash drive, Microsoft Office, Google Drive or another cloud storage service) and print it to "Leddy Main - Monochrome" (black and white) or "Leddy Main - Colour".
+3. Go to the print station just east of the elevators on the 1st floor.
+4. At the monitor, select your Station Print ID, choose the file(s) to print and follow the on-screen instructions.
+5. Swipe your print card through the card reader (stripe toward the light) to pay. A message shows which printer your job was sent to.
+When you are finished, sign out of all accounts and take your USB drive, so no one can access your files or accounts.
 
-## Printing cost
-Black and white printing: $0.10 per page.
-Colour printing: $0.26 per page
+## How to print at Leddy Library from your own laptop, tablet or phone (cloud printing)
+1. Go to the Cloud Printing Website (https://uwindsor.goprint.cloud/), choose "Main Campus" as the location and the "Leddy Library" printer.
+2. Click "Upload A Document", enter a Print ID for the job (this ID shows up on the print station), upload your document and click submit.
+3. Go to the print station just east of the elevators on the 1st floor.
+4. At the monitor, select your Print ID, choose the file(s) to print and follow the on-screen instructions.
+5. Swipe your print card through the card reader (stripe toward the light) to pay. A message shows which printer your job was sent to.
+
+## Leddy Library printing cost
+Black and white printing at Leddy Library: $0.10 per page.
+Colour printing at Leddy Library: $0.26 per page
 Printing is double-sided by default on black and white printers.
+Photocopies at Leddy Library: $0.10 per page black and white, $0.26 per page colour. There is one black and white copier and one colour copier on the main floor of the Main Building.
+Scanning is free.
+
+## How to pay for printing at Leddy Library (UWinCARD)
+You pay for printing and photocopying with your UWinCARD (UWin student card).
+Add money to your UWinCARD in one of two ways:
+1. Online with a credit card, using the GET mobile app (help: https://ask.uwindsor.ca/app/answers/detail/a_id/723).
+2. On campus with a credit or debit card at the UWinCARD Office (details: https://www.uwindsor.ca/uwincard/300/depositing-money).
+If you do not have a UWin student card, contact the UWin Card Office: https://www.uwindsor.ca/uwincard/
+
+## Scanning at Leddy Library
+Flatbed scanners are attached to many computers on the main floor. Open the "Epson Scan" program on the computer to start. Scanning is free; ask the Computer Help Desk staff if you need help.
+
+## Getting help with printing at Leddy Library
+Computer Help Desk staff are on duty at the Information Desk on the first floor and can help with printing, scanning and copying.
+Library hours: https://leddy.uwindsor.ca/stay-connected/hours
 
 ## Troubleshooting and Tips
 Wrong characters in printout: try printing to PDF and then printing the resulting PDF file.
 Test your printouts by printing 1 or 2 pages before printing large documents.
 When you're finished printing, make sure you sign-out of all accounts and remember to take your USB drive. This will ensure that no one will be able to access your files or accounts.
-If you do not have a UWin student card, you will need to contact the UWin Card Office. 
-If your print job does not go through and your account has been charged, please see the IT Help Desk staff for support.
+If your print job does not go through and your account has been charged, see the Computer Help Desk staff at the Information Desk.
 
 ## Available Paper Sizes
 Letter 8.5 X 11 (216 x 279 mm) paper size AND Legal 8.5 x 14 inches (216 x 356 mm) paper size. DO NOT switch to A4 paper size when printing!

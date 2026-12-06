@@ -18,4 +18,10 @@ If you cannot access Brightspace, Microsoft 365 Apps (Office 365), myUWinfo, UWi
 On the "Sign in" screen, type or select your full UWinID@uwindsor.ca address, including the "@uwindsor.ca" part.
 To check that your UWin Account password is correct, go to https://account.uwindsor.ca/password/verify
 To change or reset your password, go to https://account.uwindsor.ca/ (more information: https://www.uwindsor.ca/itservices/uwinid).
+Account locked: after five failed sign-in attempts within five minutes your UWin Account is locked. Wait ten minutes before trying again.
+
+## Error "Sorry, but we're having trouble signing you in" (AADSTS90014)
+This error usually means your computer's clock is right but its time zone is wrong. Open your computer's date and time settings, set the time zone to your local time zone (Eastern Time in Windsor), and sign in again.
+
+## Still can't sign in
 If none of these steps fix the problem, submit an incident ticket: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/Requests/ServiceCatalog?CategoryID=3293
