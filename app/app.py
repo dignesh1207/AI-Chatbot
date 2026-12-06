@@ -35,7 +35,12 @@ def home():
 
 @app.route("/health")
 def health():
-    return jsonify({"ok": True, "model": config.CHAT_MODEL, "topics": config.TOPICS})
+    """The page's status dot: "ok" is true only when Ollama answers too, so "Online" means the bot can reply."""
+    try:
+        ollama_ok = requests.get(config.OLLAMA_URL + "/api/tags", timeout=2).ok
+    except requests.exceptions.RequestException:
+        ollama_ok = False
+    return jsonify({"ok": ollama_ok, "model": config.CHAT_MODEL, "topics": config.TOPICS})
 
 
 @app.route("/chat", methods=["POST"])
