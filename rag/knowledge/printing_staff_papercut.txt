@@ -1,0 +1,60 @@
+# Faculty and staff printing on department Xerox printers (PaperCut)
+Source: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/151386/All-In-One-Xerox-PaperCut
+
+## Who this is for
+Faculty and staff print, copy and scan on their department's Xerox multifunction printers (MFDs), managed with PaperCut. This is different from student and public printing at Leddy Library, which uses cloud printing (goprint).
+Your PaperCut page is https://papercut.uwindsor.ca/user (sign in with your UWinID and password). There you can see held jobs, release them, upload files to print, and see your balance. Printing and scanning normally cost $0 for staff.
+You need an active UWin Account. To print from your computer you must be on the campus network (wired Ethernet or uwinsecure Wi-Fi) or connected to the GlobalProtect VPN. Seeing a printer in the list does not always mean you are allowed to print to it: access is set by department.
+School of Computer Science printers are supported by the SCS technicians instead.
+
+## Set up a Xerox printer on a university Windows computer (PaperCut Print Deploy)
+1. Click the green PaperCut Print Deploy icon in the system tray (bottom right; click the ^ arrow if you do not see it). If it is missing, install PaperCut Print Deploy from the Company Portal app.
+2. Select "View my printers".
+3. Select "Add Printers" (click "Refresh" if your printer is not listed).
+4. Click "Install" next to your department's printer. A message confirms it is installed.
+
+## Set up a Xerox printer on a Mac
+Connect to the GlobalProtect VPN first. Printers are listed by the department's three-letter code.
+1. Open System Settings, Printers & Scanners, and click "Add Printer, Scanner or Fax".
+2. Select your department's Xerox printer.
+3. Next to "Use", choose "Select Software", pick "Xerox AltaLink C8155" and click Add.
+4. Change the Finisher from "OCT Tray" to "Office Finisher" (add the hole punch if you need it) and click OK.
+
+## Print from a personal laptop, phone or tablet
+1. Easiest way, no setup: go to https://papercut.uwindsor.ca/user, sign in, choose "Web Print", then "Submit a Job". Pick the printer, set the number of copies, click "Upload Documents", add your PDF or image and click "Upload & Complete". Then release it at the printer.
+2. Or email the file as an attachment to the printer. Printers are in the Outlook address book as "Printer - DPT-Xerox#" (DPT is the department code).
+3. Or install Mobility Print (connect GlobalProtect to the external gateway first): Windows https://papercut.uwindsor.ca:9164/client-setup/dns/windows.html , macOS https://papercut.uwindsor.ca:9164/client-setup/dns/macos.html , iPhone/iPad https://papercut.uwindsor.ca:9164/client-setup/dns/ios.html , Chromebook https://papercut.uwindsor.ca:9164/client-setup/dns/chrome.html
+Not every printer allows web or email printing.
+
+## Release your print job at the Xerox printer
+Your print jobs wait at the printer until you release them.
+1. Tap your UwinCARD on the card reader (the hand-and-card icon left of the screen), or sign in with your UWinID and password.
+2. Select "Print Release".
+3. Select your job(s), or all of them.
+4. Change black and white or 2-sided if you want, then select Print.
+Log out with the exit icon at the top right (it also logs out by itself after 60 seconds). Jobs you do not release are deleted after 4 hours.
+You can also release jobs from your computer before you walk over: go to https://papercut.uwindsor.ca, sign in, select "Jobs Pending Release" and click "Release All" or print one job. Do not do this for confidential documents.
+
+## Use your UwinCARD at a Xerox printer the first time
+The first time you tap your UwinCARD, the printer says the card is not associated. Choose Yes (or tap the card icon), enter your UWinID and UWin Account password on the screen, and wait for "Successfully associated". After that one tap signs you in on most campus Xerox printers. Older cards may need to be replaced: https://www.uwindsor.ca/uwincard/324/staff-faculty-photo-upload
+
+## Copy or scan on a Xerox printer
+Tap your UwinCARD or sign in first.
+Copy: press "Access Device", select "Copy", place your document, choose the options and number of copies, and press Start. Log out by tapping your name at the top left and choosing "Log Out".
+Scan: select Scan, place the document on the glass or in the feeder, then choose "Scan to My Email", "Scan to OneDrive" or "Scan to Someone Else". The first time you use OneDrive you get an email asking for permission; accept it. Scans go to the OneDrive folder Apps/Scans for PaperCut MF.
+Fax: load the document, press "Access Device", then "Fax". Choose "Manual Entry", type 9 before the number and tap Add, then Send.
+
+## Staff printing troubleshooting
+"Printing denied" email: ask your department administrator to add you to the department's print group. Changes take effect at 12:30 AM the next day.
+Printer missing from your list (Windows): click the green PaperCut icon in the system tray and choose "Refresh my printers now".
+Printer greyed out or cannot be selected: close the file, open it again and print again.
+Job will not release at the printer: release it at https://papercut.uwindsor.ca, then contact your department technician or open a ticket.
+Printer will not connect after installing: restart your computer and try again.
+Job "Held for Resources": the printer driver is set to A4 paper; ask your technician to change it to Letter.
+Installing asks for an administrator sign-in: you need admin rights, or an administrator must install it (shared computers always need an administrator).
+Personal laptop on campus, printers do not load: switch GlobalProtect to the external gateway, add the printer, then switch back.
+
+## Help, supplies and repairs for Xerox printers
+For PaperCut or Xerox printing problems, open a ticket: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/Requests/ServiceDet?ID=12456
+Printer broken or jammed (hardware): call Xerox at 1-800-275-9376 with the serial number, model, building and room. To find the serial number: sign in at the printer, then Access Device, Device, About.
+Toner and drums are sent automatically. For waste toner or staples call 1-855-254-5190. Paper comes from Grand and Toy, not Xerox. Buying a new copier: copiers@uwindsor.ca

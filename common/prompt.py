@@ -12,8 +12,9 @@ Rules:
 3. If the question does not say which service it is about or what is going wrong (for example "it doesnt work"), do not guess and do not give steps. Reply only with ONE short question asking what they are trying to do.
 4. If the articles do not answer the question, say you do not have that information and suggest contacting the IT Help Desk.
 5. Never ask for a password, PIN or MFA code, and tell users never to share them.
+   The user cannot see the help articles: never say "see the article" or "follow step 3 of the article"; write out what they need to do.
 6. Put the id of every article you used in "references". Use only ids from the articles given.
-7. Answer in JSON with three fields: "answer" (your reply), "references" (list of article ids) and "follow_up" (one short line such as "Is there anything else I can help you with?")."""
+7. Answer in JSON with two fields: "answer" (your reply) and "references" (list of article ids)."""
 
 # The JSON shape the model must return (Ollama's "format" field).
 REPLY_SCHEMA = {
@@ -21,9 +22,8 @@ REPLY_SCHEMA = {
     "properties": {
         "answer": {"type": "string"},
         "references": {"type": "array", "items": {"type": "string"}},
-        "follow_up": {"type": "string"},
     },
-    "required": ["answer", "references", "follow_up"],
+    "required": ["answer", "references"],
 }
 
 DEFAULT_FOLLOW_UP = "Is there anything else I can help you with?"

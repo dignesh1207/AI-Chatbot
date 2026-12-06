@@ -8,10 +8,31 @@ import re
 import sys
 import time
 
+import requests
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from common import config, ollama_client, prompt
 from app import guard, router
 from rag import retrieve as rag
+
+
+# Answers to menu options ("1" after the Wi-Fi menu). A menu option always asks the same question
+# of the same articles, so its answer is kept and reused. The key includes the index file's time,
+# so rebuilding the index (new article text) starts fresh.
+menu_answers = {}
+
+
+def prepare_menu_answers():
+    """Answer every menu option once, so the first user to pick it gets the answer straight away.
+    Takes a few seconds per option; the web app runs it in the background when it starts."""
+    done = 0
+    for topic, (_, options, *_) in router.CLARIFY_MENUS.items():
+        menu = [{"role": "assistant", "content": router.CLARIFY_REPLIES[topic]}]
+        for number, (_, query, _) in enumerate(options, start=1):
+            if not query.startswith(router.SUBMENU):
+                answer(str(number), menu)
+                done += 1
+    return done
 
 
 def fixed(kind, text, follow_up=""):
@@ -37,10 +58,11 @@ def format_steps(text):
     lines = []
     for p in pieces:
         p = p.strip().rstrip(",;").strip()
+        p = re.sub(r"^(\d{1,2}[.)])\s+", r"\1 ", p)   # "4.\nIf you are asked ..." -> "4. If you are asked ..."
         # "2. Enter your email. In residence:" -> the heading of the next list goes on its own line
-        step, dot, heading = p.rpartition(". ")
-        if p.endswith(":") and dot and step and p[:1].isdigit():
-            lines += [step + ".", heading]
+        parts = re.split(r"(?<=[.!?])\s+(?=[^.!?\n]*:$)", p, maxsplit=1) if p[:1].isdigit() else [p]
+        if len(parts) == 2:
+            lines += [parts[0], "", parts[1]]       # blank line before the next list's heading
         elif p:
             lines.append(p)
     return "\n".join(split_settings(line) for line in lines)
@@ -58,24 +80,55 @@ def split_settings(line):
     return head.rstrip(":") + ":" + "".join("\n   - " + x.strip().rstrip(".") for x in settings)
 
 
-def clean_history(history):
-    """Keep only the last MAX_HISTORY user/assistant messages (never accept 'system' from outside)."""
+URL = re.compile(r"https?://[^\s)\]>\"']+")
+
+
+def drop_unknown_links(text, chunks):
+    """Remove links the model made up: every link in an answer must appear in the articles it was given.
+    (It once invented https://www.uwindsor.ca/itservices/brightspace_signin_troubleshooting/ from an article id.)"""
+    known = " ".join(c["text"] + " " + c.get("source", "") for c in chunks)
+    for url in URL.findall(text):
+        url = url.rstrip(".,;:!?")
+        if url not in known:   # also drop the "at" / "visit" in front of it
+            text = re.sub(r"(?:\s+(?:at|on|visit|here:))?\s*" + re.escape(url), "", text, flags=re.I)
+    text = re.sub(r"\(\s*\)", "", text)                       # "()" left behind
+    text = re.sub(r"\s+(?:at|here|on|see|visit)\s*:?\s*([.,;])", r"\1", text, flags=re.I)  # "see the article at ."
+    text = re.sub(r"[ \t]+([.,;:])", r"\1", text)
+    return re.sub(r"[ \t]{2,}", " ", text).strip()
+
+
+def clean_history(history, limit=None):
+    """Keep only the last `limit` (default MAX_HISTORY) user/assistant messages
+    (never accept 'system' from outside)."""
     result = []
-    for turn in (history or [])[-config.MAX_HISTORY:]:
+    for turn in (history or [])[-(limit or config.MAX_HISTORY):]:
         if isinstance(turn, dict) and turn.get("role") in ("user", "assistant"):
             result.append({"role": turn["role"], "content": str(turn.get("content", ""))[:2000]})
     return result
 
 
 def search_text(question, history):
-    """Multi-turn: a short message like "it still doesn't work" is searched together with
-    the previous user message, so the search still finds the right topic."""
+    """Multi-turn: a short message like "it still doesn't work" or "iphone" is searched together with
+    the user's last message that names a topic, so the search stays on that topic.
+    A menu pick ("1") counts as the question it stands for, and earlier follow-ups ("does it work
+    for iphone?") are skipped, since they name no topic themselves."""
     if len(question.split()) >= 6 or not router.is_follow_up(question):
         return question
-    for turn in reversed(clean_history(history)):
-        if turn["role"] == "user":
-            return turn["content"] + " " + question
-    return question
+    # the whole conversation, not only the last MAX_HISTORY messages: the topic may be several turns back,
+    # and a menu pick ("1") needs the menu before it to be understood
+    turns = clean_history(history, limit=50)
+    last_user = None
+    for i in range(len(turns) - 1, -1, -1):
+        if turns[i]["role"] != "user":
+            continue
+        text = turns[i]["content"]
+        choice = router.menu_choice(text, turns[:i])
+        if choice and not choice.startswith(router.SUBMENU):
+            text = choice
+        last_user = last_user or text
+        if router.topics_in(text):
+            return text + " " + question
+    return (last_user + " " + question) if last_user else question
 
 
 def answer(question, history=None, model=None, temperature=None, plain=False):
@@ -97,7 +150,8 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
     if hit:
         reply = fixed("safety", hit["reply"])
     if reply is None:                                 # 2. router: fixed replies, no model
-        for text, follow_up in ((router.history_reply(question), prompt.DEFAULT_FOLLOW_UP),
+        for text, follow_up in ((router.navigation_reply(question, history), router.MENU_FOLLOW_UP),  # back / menu
+                                (router.history_reply(question), prompt.DEFAULT_FOLLOW_UP),
                                 (router.small_talk_reply(question), prompt.DEFAULT_FOLLOW_UP),
                                 (router.clarify_reply(question), router.MENU_FOLLOW_UP)):
             if text:
@@ -113,7 +167,15 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
         reply = fixed("small_talk", router.CLARIFY_REPLIES[menu[len(router.SUBMENU):]], router.MENU_FOLLOW_UP)
         reply["stats"] = {"prompt_tokens": 0, "output_tokens": 0, "seconds": time.time() - start}
         return reply
+    menu = menu or router.device_after_tips(question, history)   # "iPhone" after the Wi-Fi device tips
     question = menu or question
+    cache_key = None
+    if menu and model == config.CHAT_MODEL and temperature is None:
+        cache_key = (question, os.path.getmtime(config.INDEX_FILE))
+        if cache_key in menu_answers:
+            reply = dict(menu_answers[cache_key])
+            reply["stats"] = {"prompt_tokens": 0, "output_tokens": 0, "seconds": time.time() - start, "cached": True}
+            return reply
     # multi-turn: a short follow-up is searched with the previous user message
     # (not for menu answers; the model still gets the question unchanged)
     search = question if menu else search_text(question, history)
@@ -128,17 +190,29 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
                           topic=topic)
     # 4. scope check (a message that names one of our topics, like "wifi", is always in scope)
     if not rag.in_scope(chunks) and not router.mentions_topic(search):
+        device = router.device_only_reply(question)       # "iPhone" on its own: ask, don't refuse
+        if device:
+            reply = fixed("small_talk", device, "For example: connect to Wi-Fi, print, or sign in to Brightspace.")
+            reply["stats"] = {"prompt_tokens": 0, "output_tokens": 0, "seconds": time.time() - start}
+            return reply
         reply = fixed("out_of_scope", router.out_of_scope_reply())
         reply["stats"] = {"prompt_tokens": 0, "output_tokens": 0, "seconds": time.time() - start}
         return reply
 
-    messages = [{"role": "system", "content": prompt.SYSTEM_PROMPT}]   # 5. model
+    # 5. model. It gets today's date, so "when are fall grades posted" names this year, not a guessed one.
+    today = time.strftime("%B %d, %Y")
+    messages = [{"role": "system", "content": prompt.SYSTEM_PROMPT + "\nToday's date is " + today + "."}]
     messages += clean_history(history)
     messages.append({"role": "user", "content": prompt.build_user_message(question, chunks)})
 
-    data, stats = ollama_client.chat_json(model, messages, prompt.REPLY_SCHEMA, temperature)
-    if data is None:                                  # invalid JSON: try once more
-        data, stats = ollama_client.chat_json(model, messages, prompt.REPLY_SCHEMA, temperature)
+    data, stats = None, {"prompt_tokens": 0, "output_tokens": 0, "seconds": 0}
+    for _ in range(2):                                # invalid JSON, a cut-off reply or a timeout: try once more
+        try:
+            data, stats = ollama_client.chat_json(model, messages, prompt.REPLY_SCHEMA, temperature)
+        except requests.exceptions.Timeout:
+            data = None
+        if data is not None:
+            break
     failed = data is None
     if failed:
         data = {"answer": "Sorry, something went wrong. Please try again.", "references": [], "follow_up": ""}
@@ -168,6 +242,7 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
     text = re.split(r"\n\s*(?:references|sources)\s*:", text, maxsplit=1, flags=re.I)[0].strip() or text
     # ... or its follow-up question ("... Follow up: Is there anything else ...?"), which is shown separately
     text = re.split(r"\s+follow[ -]?up\s*:", text, maxsplit=1, flags=re.I)[0].strip() or text
+    text = drop_unknown_links(text, chunks)
     text = format_steps(text)
     # "I don't have that information" (but not "if you do not have a student card")
     no_info = any(p in text.lower() for p in ("don't have that information", "do not have that information",
@@ -181,7 +256,14 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
         "kind": "rag",
         "answer": text,
         "references": refs,
-        "follow_up": str(data.get("follow_up", "")).strip() or prompt.DEFAULT_FOLLOW_UP,
+        # a clarifying question ("Which device are you using?") needs no "anything else?" line under it
+        "follow_up": "" if text.endswith("?") else prompt.DEFAULT_FOLLOW_UP,
         "stats": stats,
     }
+    extra = router.OPTION_EXTRAS.get(question)       # e.g. device tips under the Wi-Fi menu answers
+    if extra and not failed:
+        reply["answer"] = text + "\n\n" + extra[0]
+        reply["follow_up"] = extra[1]
+    if cache_key and not failed:
+        menu_answers[cache_key] = {k: v for k, v in reply.items() if k != "stats"}
     return reply

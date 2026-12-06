@@ -17,7 +17,7 @@ If you cannot access Brightspace, Microsoft 365 Apps (Office 365), myUWinfo, UWi
 ## Everyone: sign-in tips
 On the "Sign in" screen, type or select your full UWinID@uwindsor.ca address, including the "@uwindsor.ca" part.
 To check that your UWin Account password is correct, go to https://account.uwindsor.ca/password/verify
-To change or reset your password, go to https://account.uwindsor.ca/ (more information: https://www.uwindsor.ca/itservices/uwinid).
+If the password is wrong or you forgot it, reset it at https://account.uwindsor.ca/password/reset (more information: https://www.uwindsor.ca/itservices/uwinid).
 Account locked: after five failed sign-in attempts within five minutes your UWin Account is locked. Wait ten minutes before trying again.
 
 ## Error "Sorry, but we're having trouble signing you in" (AADSTS90014)

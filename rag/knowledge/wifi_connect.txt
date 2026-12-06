@@ -48,9 +48,32 @@ Anonymous identity: your UWinID only (everything before @uwindsor.ca)
 Password: your UWinID password
 4. If you are asked to trust a certificate after signing in (mainly on iPhone), tap Trust.
 
-## How to forget the Wi-Fi network and reconnect (for example after changing your password)
-Windows: click the internet icon at the bottom right, right-click the network (eduroam, uwinsecure or uwinreslife) and click Forget. Then click the network, click Connect and sign in again with your new password.
-Mac: click the Wi-Fi icon in the menu bar and open Network Preferences (or Wi-Fi Settings). Unlock with your computer password if asked, select Wi-Fi, click Advanced, select the network under Network Name and click the minus (-) button to forget it. Then pick the network again and sign in with your new password.
-iPhone: open Settings, tap Wi-Fi, tap the (i) next to the network, tap "Forget This Network" and confirm. Then tap the network and sign in again with your UWindsor username and UWinID password (see the settings for your network).
-Android: open Settings, tap Internet (or Wi-Fi), tap and hold the network and tap Forget. Then tap the network and sign in again with your UWindsor username and UWinID password (see the settings for your network).
+## Forget and reconnect Wi-Fi on Windows
+Use this if Windows will not connect, or after you change your password.
+1. Click the internet (Wi-Fi) icon at the bottom right of the screen.
+2. Right-click the network (eduroam, uwinsecure or uwinreslife) and click Forget.
+3. Click the network again and click Connect.
+4. Sign in with your username and your current UWinID password (eduroam: full UWindsor email; uwinsecure and uwinreslife: UWinID only).
+
+## Forget and reconnect Wi-Fi on a Mac
+Use this if your Mac will not connect, or after you change your password.
+1. Click the Wi-Fi icon in the menu bar and open Network Preferences (Wi-Fi Settings). Unlock with your Mac password if asked.
+2. Select Wi-Fi, click Advanced, and select the network (eduroam, uwinsecure or uwinreslife) under Network Name.
+3. Click the minus (-) button to forget the network and close the window.
+4. Click the Wi-Fi icon, pick the network again and sign in with your username and current UWinID password.
+
+## Forget and reconnect Wi-Fi on an iPhone or iPad
+Use this if your iPhone will not connect, or after you change your password.
+1. Open Settings and tap Wi-Fi.
+2. Tap the (i) next to the network (eduroam, uwinsecure or uwinreslife).
+3. Tap "Forget This Network" and confirm.
+4. Tap the network again and sign in with your username and current UWinID password.
+5. If asked to trust a certificate, tap Trust.
+
+## Forget and reconnect Wi-Fi on an Android phone
+Use this if your Android phone will not connect, or after you change your password.
+1. Open Settings and tap Internet (or Wi-Fi).
+2. Tap and hold the network (eduroam, uwinsecure or uwinreslife) and tap Forget.
+3. Tap the network again. Tap Advanced settings if you do not see all the fields.
+4. Enter the settings: EAP method PEAP, Phase 2 authentication MSCHAPV2, CA certificate Use System Certificates (or "Do not validate"), Domain uwindsor.ca, then your username and current UWinID password.
 Full guide: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/145183/How-to-forget-Wi-Fi-on-your-device-and-reconnect-to-Wi-Fi
