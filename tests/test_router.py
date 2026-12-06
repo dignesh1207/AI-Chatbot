@@ -33,6 +33,7 @@ def clarify(message):
 
 WIFI_MENU = [{"role": "user", "content": "wi-fi"}, {"role": "assistant", "content": router.CLARIFY_REPLIES["wifi"]}]
 PRINT_MENU = [{"role": "assistant", "content": router.CLARIFY_REPLIES["printing"]}]
+LEDDY_MENU = [{"role": "assistant", "content": router.CLARIFY_REPLIES["printing_leddy"]}]
 
 
 def choice_after_wifi_menu(message):
@@ -42,6 +43,27 @@ def choice_after_wifi_menu(message):
 
 def choice_after_print_menu(message):
     return option_number(router.menu_choice(message, PRINT_MENU), "printing")
+
+
+def choice_after_leddy_menu(message):
+    return option_number(router.menu_choice(message, LEDDY_MENU), "printing_leddy")
+
+
+MFA_MENU = [{"role": "assistant", "content": router.CLARIFY_REPLIES["account_mfa"]}]
+COURSEWORK_MENU = [{"role": "assistant", "content": router.CLARIFY_REPLIES["brightspace_coursework"]}]
+ACCOUNT_MENU = [{"role": "assistant", "content": router.CLARIFY_REPLIES["account"]}]
+
+
+def choice_after_mfa_menu(message):
+    return option_number(router.menu_choice(message, MFA_MENU), "account_mfa")
+
+
+def choice_after_coursework_menu(message):
+    return option_number(router.menu_choice(message, COURSEWORK_MENU), "brightspace_coursework")
+
+
+def account_option_3_opens_mfa_menu(message):
+    return router.menu_choice(message, ACCOUNT_MENU) == router.SUBMENU + "account_mfa"
 
 
 def choice_without_menu(message):
@@ -57,6 +79,14 @@ def option_number(query, topic):
 
 def topic(message):
     return router.mentions_topic(message)
+
+
+def law_article_allowed(message):
+    return "printing_law_library" not in (router.excluded_articles(message) or [])
+
+
+def follow_up(message):
+    return router.is_follow_up(message)
 
 
 def guard_kind(message):
@@ -130,8 +160,31 @@ CASES = [
     ("faculty", choice_after_wifi_menu, 2),
     ("I am a guest", choice_after_wifi_menu, 3),
     ("visitor", choice_after_wifi_menu, 3),
-    ("won't come out", choice_after_print_menu, 3),
-    ("3", choice_after_print_menu, 3),
+    ("1", choice_after_print_menu, 1),               # Leddy: opens the Leddy menu
+    ("leddy", choice_after_print_menu, 1),
+    ("2", choice_after_print_menu, 2),
+    ("law library", choice_after_print_menu, 2),
+    ("3", choice_after_print_menu, None),            # only two options: no crash, no pick
+    ("1", choice_after_leddy_menu, 1),
+    ("cloud printing", choice_after_leddy_menu, 1),
+    ("my laptop", choice_after_leddy_menu, 1),
+    ("2", choice_after_leddy_menu, 2),
+    ("public computer", choice_after_leddy_menu, 2),
+    ("workstation", choice_after_leddy_menu, 2),
+    # account menu option 3 opens the MFA menu
+    ("3", account_option_3_opens_mfa_menu, True),
+    ("mfa", account_option_3_opens_mfa_menu, True),
+    ("1", choice_after_mfa_menu, 1),
+    ("first time", choice_after_mfa_menu, 1),
+    ("new phone", choice_after_mfa_menu, 2),
+    ("i lost my phone", choice_after_mfa_menu, 2),
+    ("3", choice_after_mfa_menu, 3),
+    ("remove a method", choice_after_mfa_menu, 3),
+    # Brightspace coursework menu
+    ("1", choice_after_coursework_menu, 1),
+    ("turnitin", choice_after_coursework_menu, 1),
+    ("quiz", choice_after_coursework_menu, 2),
+    ("grades", choice_after_coursework_menu, 3),
     ("1", choice_without_menu, None),               # no menu before it: nothing to pick from
     ("1 and 2", choice_after_wifi_menu, None),
     ("4", choice_after_wifi_menu, None),
@@ -142,7 +195,39 @@ CASES = [
     ("my wi fi is slow", topic, True),
     ("the printer jammed", topic, True),
     ("Hi i am hungry", topic, False),
+    ("my printout has weird symbols instead of letters", topic, True),
+    ("first time logging in it says more information required", topic, True),
+    ("eduroam askin for eap method what do i pick", topic, True),
+    ("i dont want to use my phone for mfa", topic, True),
+    ("my laptop won't connect", topic, True),
+    ("my wfi is not working", topic, True),          # typos count too
+    ("forgot my pasword", topic, True),
+    ("how do i get a parking permit", topic, False),
+    ("how do i book a study room", topic, False),
+    ("whats the best laptop to buy for engineering", topic, False),
+    ("when is the last day to drop a class", topic, False),
     ("who won the hockey game", topic, False),
+    ("my turnitin report is not showing", topic, True),
+    ("where is the scanner in the library", topic, True),
+    ("how do i add a passkey", topic, True),
+    ("i get sorry but we're having trouble signing you in", topic, True),
+
+    # printing questions use the Law Library article only when they mention law
+    ("how much is colour printing", law_article_allowed, False),
+    ("can i print on a4 paper at the library", law_article_allowed, False),
+    ("how much is colour printing at the law library", law_article_allowed, True),
+    ("Law Library printing", law_article_allowed, True),
+
+    # short follow-ups are searched with the previous question; off-topic chit-chat is not
+    ("that didn't work", follow_up, True),
+    ("it still doesn't work", follow_up, True),
+    ("what about android", follow_up, True),
+    ("where is that", follow_up, True),
+    ("ok what next", follow_up, True),
+    ("i am hungry", follow_up, False),
+    ("who won the game", follow_up, False),
+    ("what time is it", follow_up, False),
+    ("tell me a joke", follow_up, False),
 
     # guard: someone else's account
     ("my friend's account is locked", guard_kind, None),

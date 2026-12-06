@@ -1,0 +1,26 @@
+# Moving MFA to a new phone, and adding, changing or removing an MFA method
+Source: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/110444/Microsoft-Authenticator-Reinstalling-on-Your-New-Phone
+
+## Got a new phone: move Microsoft Authenticator to it
+Microsoft Authenticator is tied to one phone, so installing the app on a new phone is not enough: you also have to update your Microsoft work/school account. You need a computer for this.
+1. On a computer, go to https://myprofile.microsoft.com and sign in with your UWinID@uwindsor.ca and password.
+2. Click "Security info" on the left. If you are asked for MFA and do not have the old phone, click "Sign in another way" to use another method you set up earlier.
+3. Remove the old Microsoft Authenticator entry from the list.
+4. Click "+ Add sign-in method", choose Microsoft Authenticator (Authenticator app) and click Add.
+5. Install Microsoft Authenticator on the new phone from the App Store or Google Play, then click Next on the computer.
+6. Open Microsoft Authenticator on the new phone and scan the QR code shown on the computer.
+7. Enter the number shown on the computer into the app to finish.
+If you still have the old phone, remove the account from the app on the old phone, then uninstall the app.
+Tip: set up more than one MFA method (for example Authenticator plus a passkey or security key), so losing one phone does not lock you out.
+
+## Lost your phone or cannot get past MFA: MFA reset
+Self-service MFA reset is turned off for now. To reset your MFA, contact the IT Service Desk by phone (519-253-3000 ext. 4440), Live Chat or in person, or open a ticket in the Accounts & Sign-in service catalog (https://uwindsor.teamdynamix.com/TDClient/1975/Portal/Requests/ServiceCatalog?CategoryID=3293) and choose "Requesting MFA reset" as the Request Type.
+After the reset, the next time you sign in you will be asked to set up MFA again, like the first time.
+
+## Add, change or remove an MFA method
+Your MFA methods are listed on the Security info page of your Microsoft work/school account. Having more than one gives you a backup if your usual method is not available. When you have several methods, the most secure one is used as the default automatically.
+1. Go to https://myprofile.microsoft.com and sign in with your UWinID@uwindsor.ca and password.
+2. Click "Security info".
+3. To add a method, click "+ Add sign-in method", pick the method (for example Microsoft Authenticator or a passkey) and follow the prompts.
+4. To change or remove a method, go back to the Security info page at any time and change or delete it there.
+Available methods are explained here: https://uwindsor.teamdynamix.com/TDClient/1975/Portal/KB/Article/151763/What-authentication-methods-are-available-for-Multi-Factor-Authentication-MFA

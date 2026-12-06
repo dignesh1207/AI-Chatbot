@@ -13,7 +13,10 @@ TEMPERATURE = float(os.environ.get("TEMPERATURE", "0.3"))
 NUM_CTX = int(os.environ.get("NUM_CTX", "4096"))      # context window we ask Ollama for
 
 TOP_K = int(os.environ.get("TOP_K", "3"))              # how many article chunks the model gets
-MIN_SCORE = float(os.environ.get("MIN_SCORE", "0.62")) # best chunk below this = out of scope (measured with rag/measure.py)
+# A message that uses none of our topic words (router.SCOPE_WORDS) needs at least this search score.
+# Topic-word messages are always in scope. 0.70 sits above every off-topic test question we tried
+# (highest: "how do i book a study room", 0.671); the old 0.62 let "parking permit" (0.626) through.
+MIN_SCORE = float(os.environ.get("MIN_SCORE", "0.70"))
 REF_MARGIN = float(os.environ.get("REF_MARGIN", "0.05"))  # sources must score within this of the best chunk
 MAX_HISTORY = int(os.environ.get("MAX_HISTORY", "6"))  # earlier messages sent with a question
 
