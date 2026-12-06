@@ -75,6 +75,7 @@ TOPIC_WORDS = {
     "wifi": {"wifi", "wi-fi", "wireless"},
     "brightspace": {"brightspace", "d2l"},
     "account": {"account", "sign", "sign-in", "signin", "login", "log-in", "password", "passwords"},
+    "uwinsite": {"uwinsite", "transcript", "transcripts", "grades"},
 }
 
 # Words that add no detail ("I need help with ...", "printer problem please")
@@ -98,7 +99,22 @@ CLARIFY_MENUS = {
          "How do I print at the Law Library? Who can print there, how do I print from a workstation "
          "or from my own device, and how much does it cost?",
          ["printing_law_library"]),
+        ("A department Xerox printer (faculty and staff)", SUBMENU + "printing_staff", None),
     ], "Where do you want to print?"),
+    "printing_staff": ("faculty and staff printing (Xerox printers with PaperCut)", [
+        ("Set up a Xerox printer on your computer",
+         "I am faculty or staff. How do I set up my department's Xerox printer on my computer with PaperCut, "
+         "on Windows and on a Mac? Give me the steps.",
+         ["printing_staff_papercut"]),
+        ("Print from a personal laptop or phone",
+         "I am faculty or staff. How do I print to a department Xerox printer from my personal laptop or phone "
+         "with PaperCut web print, email or Mobility Print? Give me the steps.",
+         ["printing_staff_papercut"]),
+        ("Release a job, copy or scan at the printer",
+         "I am faculty or staff. How do I release my print job at the Xerox printer with my UwinCARD, "
+         "and how do I copy or scan? Give me the steps.",
+         ["printing_staff_papercut"]),
+    ], "What do you need help with?"),
     "printing_leddy": ("printing at Leddy Library", [
         ("From your own laptop, tablet or phone (cloud printing)",
          "How do I print at Leddy Library from my own laptop, tablet or phone with cloud printing? Give me the steps.",
@@ -122,7 +138,9 @@ CLARIFY_MENUS = {
          ["wifi_guest"]),
     ], "Who are you connecting as?"),
     "brightspace": ("Brightspace", [
-        ("You can't log in to Brightspace", "I can't log in to Brightspace",
+        ("You can't log in to Brightspace",
+         "I can't log in to Brightspace. First, how do I check that my password is correct, and how do I reset it "
+         "if it is wrong? Then, what else can I try?",
          ["brightspace_login", "brightspace_signin_troubleshooting"]),
         ("A course is not showing up", "A course is not showing up in Brightspace", ["brightspace_student_faq"]),
         ("Assignments, quizzes or grades", SUBMENU + "brightspace_coursework", None),
@@ -136,9 +154,21 @@ CLARIFY_MENUS = {
          "How do I take a quiz in Brightspace, and how do I get another attempt?",
          ["brightspace_student_faq"]),
         ("Seeing your grades or feedback",
-         "How do I see my grades and my instructor's feedback in Brightspace?",
+         "How do I see my grades and my instructor's feedback in Brightspace? What if I can't sign in to see them, "
+         "and where are my final grades?",
          ["brightspace_student_faq"]),
     ], "What do you need help with?"),
+    "uwinsite": ("transcripts and grades in UWinsite Student", [
+        ("An unofficial transcript (free, print it yourself)",
+         "How do I get an unofficial transcript from UWinsite Student? Give me the steps.",
+         ["uwinsite_transcripts_grades"]),
+        ("An official transcript (sent to a school or employer)",
+         "How do I order an official transcript in UWinsite Student, and how do I pay for it? Give me the steps.",
+         ["uwinsite_transcripts_grades"]),
+        ("Your final grades",
+         "How do I see my final grades in UWinsite Student, and when are final grades posted? Give me the steps.",
+         ["uwinsite_transcripts_grades"]),
+    ], "What do you need?"),
     "account": ("your account", [
         ("You forgot your password", "I forgot my UWin account password", ["account_password_forgot"]),
         ("Your account is locked", "My UWin account is locked", ["account_password_forgot"]),
@@ -158,10 +188,59 @@ CLARIFY_MENUS = {
     ], "What do you need help with?"),
 }
 
+# "start over" / "menu" shows every topic. Each option opens that topic's menu.
+START_TOPICS = [("Printing", "printing"), ("Wi-Fi", "wifi"), ("Brightspace", "brightspace"),
+                ("Account sign-in and password (including MFA)", "account"),
+                ("Transcripts and grades (UWinsite Student)", "uwinsite")]
+CLARIFY_MENUS["start"] = ("anything on this list", [(shown, SUBMENU + key, None) for shown, key in START_TOPICS],
+                          "What do you need help with?")
+
+# The menu one level up from each menu, for "back": a submenu's parent is the menu with the option
+# that opens it (printing_leddy -> printing); a topic menu's parent is the start menu.
+PARENT_MENU = {key: "start" for key in CLARIFY_MENUS if key != "start"}
+for _parent, (_, _options, *_) in CLARIFY_MENUS.items():
+    for _, _query, _ in _options:
+        if _query.startswith(SUBMENU) and _parent != "start":
+            PARENT_MENU[_query[len(SUBMENU):]] = _parent
+
 # search question -> the articles it may use
 OPTION_ARTICLES = {query: files for menu in CLARIFY_MENUS.values() for _, query, files in menu[1] if files}
 
-MENU_FOLLOW_UP = "Reply with the number of your choice, or describe your problem in your own words."
+# Fixed lines added under the answer to some menu options. The Wi-Fi settings are the same on every device,
+# so the device differences (from wifi_connect) are listed here instead of asking which device first.
+WIFI_DEVICE_TIPS = ("Device tips:\n"
+                    "- iPhone or iPad: if asked to trust a certificate, tap Trust.\n"
+                    "- Android: tap Advanced settings to see all the fields.\n"
+                    "- Windows and Mac: usually only ask for your username and password.")
+WIFI_DEVICE_FOLLOW_UP = "Still not connecting? Tell me your device (iPhone, Android, Windows or Mac)."
+OPTION_EXTRAS = {query: (WIFI_DEVICE_TIPS, WIFI_DEVICE_FOLLOW_UP)
+                 for _, query, files in CLARIFY_MENUS["wifi"][1] if files == ["wifi_connect"]}
+
+# After the device tips, "iPhone" means "it still doesn't connect on my iPhone": answer with that device's
+# forget-and-reconnect steps from wifi_connect.
+RECONNECT_DEVICES = {"iphone": "iPhone", "ipad": "iPhone", "android": "Android", "windows": "Windows",
+                     "pc": "Windows", "mac": "Mac", "macbook": "Mac"}
+RECONNECT_QUESTIONS = {name: "My " + name + " still won't connect to the university Wi-Fi. How do I forget the Wi-Fi "
+                       "network and reconnect on " + name + "? Give me the steps."
+                       for name in set(RECONNECT_DEVICES.values())}
+OPTION_ARTICLES.update({q: ["wifi_connect"] for q in RECONNECT_QUESTIONS.values()})
+
+
+def device_after_tips(message, history):
+    """ "iPhone" right after an answer with the Wi-Fi device tips -> the iPhone reconnect question. Otherwise None."""
+    last = next((t.get("content", "") for t in reversed(history or [])
+                 if isinstance(t, dict) and t.get("role") == "assistant"), "")
+    if WIFI_DEVICE_TIPS not in str(last):
+        return None
+    words = [w for w in words_of(message) if w not in CLARIFY_FILLER and w not in {"using", "use", "an", "on"}]
+    devices = {RECONNECT_DEVICES[w] for w in words if w in RECONNECT_DEVICES}
+    if len(devices) != 1 or len(words) > 3:      # "iPhone", "my android", "on windows"; not a whole new question
+        return None
+    return RECONNECT_QUESTIONS[devices.pop()]
+
+
+MENU_FOLLOW_UP = ("Reply with the number of your choice, type \"back\" to go back, "
+                  "or describe your problem in your own words.")
 
 def _menu_text(intro, options, question="Which of these fits best?"):
     return ("Sure, I can help with " + intro + ". " + question + "\n"
@@ -171,14 +250,24 @@ def _menu_text(intro, options, question="Which of these fits best?"):
 CLARIFY_REPLIES = {topic: _menu_text(*menu) for topic, menu in CLARIFY_MENUS.items()}
 
 # Ways to answer a menu by position: "2", "2.", "option 2", "the second one", "number two"
-CHOICE_WORDS = {"1": 0, "one": 0, "first": 0, "2": 1, "two": 1, "second": 1, "3": 2, "three": 2, "third": 2}
+CHOICE_WORDS = {"1": 0, "one": 0, "first": 0, "2": 1, "two": 1, "second": 1, "3": 2, "three": 2, "third": 2,
+                "4": 3, "four": 3, "fourth": 3, "5": 4, "five": 4, "fifth": 4}
 CHOICE_FILLER = {"option", "number", "no", "the", "please", "i", "pick", "choose", "it's", "its", "is",
-                 "live", "living", "work", "working", "as", "at", "here", "member", "of"}
+                 "live", "living", "work", "working", "as", "at", "here", "member", "of",
+                 # corrections: "oops sorry, student", "actually I'm staff", "I meant the guest one"
+                 "oops", "sorry", "actually", "wait", "oh", "ok", "okay", "mean", "meant", "i'm", "im", "am",
+                 "a", "an", "my", "bad", "nope", "instead", "rather"}
+
+
+def _same_word(w):
+    """ "students" and "student" count as the same word when matching a reply to a menu option."""
+    return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
 
 
 def clarify_reply(message):
     """A message that names only a topic ("I need help with printing") gets one question with options."""
-    words = [w for w in words_of(message) if w not in CLARIFY_FILLER]
+    # "student" is skipped too, so the topic button "Transcripts and grades (UWinsite Student)" opens its menu
+    words = [w for w in words_of(message) if w not in CLARIFY_FILLER and w != "student"]
     if not words or len(words) > 4:
         return None
     topics = set()
@@ -195,34 +284,83 @@ def clarify_reply(message):
     return None
 
 
-def menu_choice(message, history):
-    """If the bot's last message was a topic menu and the user picked an option ("1", "the second one",
-    or the option's own text), return that option's search question. Otherwise None."""
-    last = None
+def menus_shown(history):
+    """The menus the bot showed in this chat, oldest first, e.g. ["printing", "printing_staff"]."""
+    shown = []
+    for turn in history or []:
+        if isinstance(turn, dict) and turn.get("role") == "assistant":
+            topic = next((t for t, reply in CLARIFY_REPLIES.items() if reply == str(turn.get("content", ""))), None)
+            if topic:
+                shown.append(topic)
+    return shown
+
+
+def last_reply_menu(history):
+    """The menu the bot's last message showed, or None if its last message was not a menu."""
     for turn in reversed(history or []):
         if isinstance(turn, dict) and turn.get("role") == "assistant":
-            last = str(turn.get("content", ""))
-            break
-    topic = next((t for t, reply in CLARIFY_REPLIES.items() if reply == last), None)
-    if topic is None:
-        return None
-    options = CLARIFY_MENUS[topic][1]
-
-    words = words_of(message)
-    picked = {CHOICE_WORDS[w] for w in words if w in CHOICE_WORDS and w != "one"}
-    if not picked and "one" in words:        # "one" means option 1 only on its own ("the second one" = 2)
-        picked = {0}
-    rest = [w for w in words if w not in CHOICE_WORDS and w not in CHOICE_FILLER]
-    if len(picked) == 1 and not rest:
-        n = picked.pop()
-        return options[n][1] if n < len(options) else None     # "3" on a two-option menu
-
-    # the user typed the option, or words from just one option ("staff", "I'm a student", "keeps disconnecting")
-    detail = [w for w in words if w not in CLARIFY_FILLER and w not in CHOICE_FILLER]
-    matches = [query for shown, query, _ in options if detail and set(detail) <= set(words_of(shown))]
-    if len(matches) == 1:
-        return matches[0]
+            return next((t for t, reply in CLARIFY_REPLIES.items() if reply == str(turn.get("content", ""))), None)
     return None
+
+
+def _option_by_words(message, options):
+    """The one option whose text contains every detail word of the message ("staff", "I'm a student"), or None."""
+    words = words_of(message)
+    detail = {_same_word(w) for w in words if w not in CLARIFY_FILLER and w not in CHOICE_FILLER}
+    if not detail:
+        return None
+    matches = [query for shown, query, _ in options if detail <= {_same_word(w) for w in words_of(shown)}]
+    return matches[0] if len(matches) == 1 else None
+
+
+def menu_choice(message, history):
+    """If the user picked an option of a menu the bot showed, return that option's search question.
+    The latest menu takes a number ("1", "the second one") or the option's words; an earlier menu takes
+    only words, so the user can correct a choice ("oops sorry, student" after picking the staff option)."""
+    latest = last_reply_menu(history)
+    if latest:
+        options = CLARIFY_MENUS[latest][1]
+        words = words_of(message)
+        picked = {CHOICE_WORDS[w] for w in words if w in CHOICE_WORDS and w != "one"}
+        if not picked and "one" in words:        # "one" means option 1 only on its own ("the second one" = 2)
+            picked = {0}
+        rest = [w for w in words if w not in CHOICE_WORDS and w not in CHOICE_FILLER]
+        if len(picked) == 1 and not rest:
+            n = picked.pop()
+            return options[n][1] if n < len(options) else None     # "3" on a two-option menu
+        query = _option_by_words(message, options)
+        if query:
+            return query
+    if len(words_of(message)) > 6:               # a whole new question, not a correction
+        return None
+    for topic in reversed(menus_shown(history)):  # earlier menus, newest first
+        if topic != latest:
+            query = _option_by_words(message, CLARIFY_MENUS[topic][1])
+            if query:
+                return query
+    return None
+
+
+BACK_PHRASES = {"back", "go back", "previous", "previous menu", "back to menu", "back to previous menu", "undo"}
+START_PHRASES = {"start over", "restart", "start again", "main menu", "menu", "home", "beginning", "start",
+                 "show menu", "topics", "show topics", "back to start", "back to main menu", "back to beginning"}
+
+
+def navigation_reply(message, history):
+    """ "back" -> the menu one level up (after an answer: the menu that led to it).
+    "start over" / "menu" -> the start menu with every topic. Otherwise None."""
+    raw = " ".join(words_of(message))
+    short = " ".join(w for w in words_of(message) if w not in {"please", "can", "we", "i", "want", "take", "me",
+                                                             "the", "let's", "lets", "go", "just", "a"})
+    if {raw, short} & START_PHRASES:
+        return CLARIFY_REPLIES["start"]
+    if not {raw, short} & BACK_PHRASES:
+        return None
+    latest = last_reply_menu(history)
+    if latest:                                   # on a menu: go one level up
+        return CLARIFY_REPLIES[PARENT_MENU.get(latest, "start")]
+    shown = menus_shown(history)                 # after an answer: the menu that led to it
+    return CLARIFY_REPLIES[shown[-1]] if shown else CLARIFY_REPLIES["start"]
 
 
 # More words that only come up in questions about our topics. A message with one of these (or a topic word)
@@ -230,12 +368,14 @@ def menu_choice(message, history):
 # Common typos are included, because a typo also lowers the search score.
 SCOPE_WORDS = {
     "printing": {"printout", "printouts", "prints", "printed", "copies", "photocopy", "printng", "priting",
-                 "printr", "printor", "a4", "toner", "scan", "scanner", "scanning", "copier", "photocopier",
+                 "printr", "printor", "a4", "toner", "scan", "scanner", "scanning", "copier", "photocopier", "xerox",
+                 "papercut", "mfd", "fax",
                  "uwincard"},
     "wifi": {"eduroam", "uwinreslife", "uwinsecure", "internet", "online", "network", "connect", "connecting",
              "connection", "disconnect", "disconnecting", "disconnects", "wfi", "wify", "wiif", "wiifi"},
     "brightspace": {"brightspce", "brighspace", "brightpsace", "pulse", "quiz", "quizzes", "turnitin",
                     "assignment", "assignments"},
+    "uwinsite": {"uwinsitestudent", "gpa", "unofficial", "official", "grade", "standing", "appeal"},
     "account": {"uwinid", "uwin", "mfa", "authenticator", "2fa", "two-factor", "factor", "passkey", "passkeys", "email", "passcode",
                 "pasword", "passwrod", "passowrd", "log", "logging", "logged", "signing", "signed", "aadsts90014", "locked", "unlock", "office", "outlook"},
 }
@@ -270,13 +410,39 @@ def is_follow_up(message):
     return bool(set(words_of(message)) & FOLLOW_UP_WORDS)
 
 
+# Words that show a printing question is about faculty/staff printing (department Xerox printers, PaperCut).
+STAFF_PRINT_WORDS = {"staff", "faculty", "employee", "professor", "instructor", "department", "departmental",
+                     "office", "xerox", "papercut", "mfd", "mobility", "print-deploy", "fax"}
+
+
 def excluded_articles(message):
     """Articles a free-text question must not use. Printing questions mean Leddy Library (the main library,
-    open to the public) unless they mention the Law Library, so the Law Library article is left out;
-    otherwise its different prices and steps get mixed into Leddy answers."""
-    if "law" in words_of(message):
+    open to students and the public) unless they say otherwise, so the Law Library article is left out unless
+    "law" is mentioned, and the staff Xerox/PaperCut article unless a staff word is; otherwise their different
+    prices and steps get mixed into Leddy answers."""
+    words = set(words_of(message))
+    excluded = []
+    if "law" not in words:
+        excluded.append("printing_law_library")
+    if not words & STAFF_PRINT_WORDS:
+        excluded.append("printing_staff_papercut")
+    return excluded or None
+
+
+# Device names. A message that is only a device ("iPhone", "my laptop") names no problem yet,
+# so the bot asks what they need help with instead of calling it off-topic.
+DEVICE_NAMES = {"iphone": "iPhone", "ipad": "iPad", "android": "Android phone", "phone": "phone",
+                "mac": "Mac", "macbook": "MacBook", "windows": "Windows computer", "laptop": "laptop",
+                "chromebook": "Chromebook", "computer": "computer", "pc": "PC", "tablet": "tablet"}
+
+
+def device_only_reply(message):
+    """ "iPhone" -> asks what they need help with on their iPhone. None if the message says more than a device."""
+    words = [w for w in words_of(message) if w not in CLARIFY_FILLER and w not in {"using", "use", "an", "on"}]
+    if len(words) != 1 or words[0] not in DEVICE_NAMES:
         return None
-    return ["printing_law_library"]
+    return ("Sure, what do you need help with on your " + DEVICE_NAMES[words[0]] + "? "
+            "I can help with: " + ", ".join(config.TOPICS) + ".")
 
 
 def out_of_scope_reply():

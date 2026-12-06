@@ -40,6 +40,8 @@ Tips for online tests: https://www.uwindsor.ca/brightspace/sites/uwindsor.ca.bri
 ## Grades and class progress
 To see your grades, open your course and go to Grades: https://community.d2l.com/brightspace/kb/articles/22391-view-your-grades
 To see feedback and rubrics from your instructor: https://community.d2l.com/brightspace/kb/articles/34634-review-feedback-and-rubrics
+Brightspace shows the marks your instructor posts during the course. Your official final grades are in UWinsite Student (Academic Records tile, View Grades).
+Can't sign in to see your grades? Check your password at https://account.uwindsor.ca/password/verify and reset it at https://account.uwindsor.ca/password/reset if it is wrong.
 To see your progress in a course, use the Class Progress tool: https://community.d2l.com/brightspace/kb/articles/22389-view-course-progress-with-the-class-progress-tool
 
 ## Turnitin

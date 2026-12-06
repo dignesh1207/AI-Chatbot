@@ -4,7 +4,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from app import guard, router
+from app import guard, pipeline, router
 
 
 def reply_name(text):
@@ -66,6 +66,107 @@ def account_option_3_opens_mfa_menu(message):
     return router.menu_choice(message, ACCOUNT_MENU) == router.SUBMENU + "account_mfa"
 
 
+WIFI_STUDENT_CHAT = WIFI_MENU + [{"role": "user", "content": "1"},
+                                 {"role": "assistant", "content": "As a student, use eduroam ..."}]
+WIFI_IPHONE_CHAT = WIFI_STUDENT_CHAT + [{"role": "user", "content": "does it work for iphone?"},
+                                       {"role": "assistant", "content": "Yes ..."}]
+
+
+LONG_WIFI_CHAT = WIFI_IPHONE_CHAT + [{"role": "user", "content": "iphone"}, {"role": "assistant", "content": "Yes ..."},
+                                    {"role": "user", "content": "ok"}, {"role": "assistant", "content": "Anything else?"}]
+
+
+def long_chat_keeps_wifi(message):
+    """The Wi-Fi menu is more than MAX_HISTORY messages back, and the follow-up still finds it."""
+    return router.topics_in(pipeline.search_text(message, LONG_WIFI_CHAT)) == {"wifi"}
+
+
+def follow_up_keeps_wifi(message):
+    """After "wifi" -> "1" (student), is a follow-up still searched as a Wi-Fi question?"""
+    return router.topics_in(pipeline.search_text(message, WIFI_STUDENT_CHAT)) == {"wifi"}
+
+
+def second_follow_up_keeps_wifi(message):
+    """Same, after an earlier follow-up that named no topic itself."""
+    return router.topics_in(pipeline.search_text(message, WIFI_IPHONE_CHAT)) == {"wifi"}
+
+
+def device_only(message):
+    return router.device_only_reply(message) is not None
+
+
+def gets_device_tips(message):
+    """Does the Wi-Fi option this message picks get the device tips under its answer?"""
+    return router.menu_choice(message, WIFI_MENU) in router.OPTION_EXTRAS
+
+
+AFTER_TIPS = WIFI_MENU + [{"role": "user", "content": "1"},
+                          {"role": "assistant", "content": "1. Select eduroam ...\n\n" + router.WIFI_DEVICE_TIPS}]
+
+
+def reconnect_device(message):
+    """Which device's reconnect steps a message asks for, right after the Wi-Fi device tips (None if none)."""
+    q = router.device_after_tips(message, AFTER_TIPS)
+    return next((name for name, query in router.RECONNECT_QUESTIONS.items() if query == q), None)
+
+
+def A(topic):
+    return {"role": "assistant", "content": router.CLARIFY_REPLIES[topic]}
+
+
+def U(text):
+    return {"role": "user", "content": text}
+
+
+# the user's real chat: printing -> 3 (staff) -> 1 (an answer) -> "oops sorry student"
+STAFF_ANSWERED = [U("printing"), A("printing"), U("3"), A("printing_staff"), U("1"),
+                  {"role": "assistant", "content": "To set up your department's Xerox printer ..."}]
+STAFF_MENU_OPEN = [U("printing"), A("printing"), U("3"), A("printing_staff")]
+WIFI_ANSWERED = [U("wifi"), A("wifi"), U("2"), {"role": "assistant", "content": "To connect to uwinsecure ..."}]
+MFA_MENU_OPEN = [U("account"), A("account"), U("3"), A("account_mfa")]
+
+
+def menu_key(text):
+    return next((k for k, v in router.CLARIFY_REPLIES.items() if v == text), None)
+
+
+def correct_after_staff_answer(message):
+    return router.menu_choice(message, STAFF_ANSWERED)
+
+
+def correct_on_staff_menu(message):
+    return router.menu_choice(message, STAFF_MENU_OPEN)
+
+
+def correct_after_wifi_answer(message):
+    q = router.menu_choice(message, WIFI_ANSWERED)
+    return option_number(q, "wifi") if q else None
+
+
+def nav_on_staff_menu(message):
+    return menu_key(router.navigation_reply(message, STAFF_MENU_OPEN))
+
+
+def nav_after_staff_answer(message):
+    return menu_key(router.navigation_reply(message, STAFF_ANSWERED))
+
+
+def nav_on_mfa_menu(message):
+    return menu_key(router.navigation_reply(message, MFA_MENU_OPEN))
+
+
+def nav_on_start_menu(message):
+    return menu_key(router.navigation_reply(message, [A("start")]))
+
+
+def nav_new_chat(message):
+    return menu_key(router.navigation_reply(message, []))
+
+
+def pick_on_start_menu(message):
+    return router.menu_choice(message, [A("start")])
+
+
 def choice_without_menu(message):
     return option_number(router.menu_choice(message, [{"role": "assistant", "content": "Goodbye!"}]), "wifi")
 
@@ -79,6 +180,17 @@ def option_number(query, topic):
 
 def topic(message):
     return router.mentions_topic(message)
+
+
+def staff_article_allowed(message):
+    return "printing_staff_papercut" not in (router.excluded_articles(message) or [])
+
+
+STAFF_PRINT_MENU = [{"role": "assistant", "content": router.CLARIFY_REPLIES["printing_staff"]}]
+
+
+def choice_after_staff_print_menu(message):
+    return option_number(router.menu_choice(message, STAFF_PRINT_MENU), "printing_staff")
 
 
 def law_article_allowed(message):
@@ -134,6 +246,9 @@ CASES = [
     ("wifi help", clarify, "wifi"),
     ("d2l problem", clarify, "brightspace"),
     ("hi, I need help with my password", clarify, "account"),
+    ("Transcripts and grades (UWinsite Student)", clarify, "uwinsite"),
+    ("transcript", clarify, "uwinsite"),
+    ("uwinsite", clarify, "uwinsite"),
     ("Hey, i am having issue with wifi", clarify, "wifi"),
     ("I'm getting a problem with the printer", clarify, "printing"),
     # details present, or more than one topic, goes on to the model
@@ -164,7 +279,7 @@ CASES = [
     ("leddy", choice_after_print_menu, 1),
     ("2", choice_after_print_menu, 2),
     ("law library", choice_after_print_menu, 2),
-    ("3", choice_after_print_menu, None),            # only two options: no crash, no pick
+    ("3", choice_after_print_menu, 3),           # opens the faculty and staff printing menu
     ("1", choice_after_leddy_menu, 1),
     ("cloud printing", choice_after_leddy_menu, 1),
     ("my laptop", choice_after_leddy_menu, 1),
@@ -217,6 +332,14 @@ CASES = [
     ("can i print on a4 paper at the library", law_article_allowed, False),
     ("how much is colour printing at the law library", law_article_allowed, True),
     ("Law Library printing", law_article_allowed, True),
+    ("how much is colour printing", staff_article_allowed, False),
+    ("how do i release my job on the xerox", staff_article_allowed, True),
+    ("i am staff how do i add my department printer", staff_article_allowed, True),
+    ("papercut says printing denied", staff_article_allowed, True),
+    ("papercut says printing denied", topic, True),
+    ("1", choice_after_staff_print_menu, 1),
+    ("my phone", choice_after_staff_print_menu, 2),
+    ("scan", choice_after_staff_print_menu, 3),
 
     # short follow-ups are searched with the previous question; off-topic chit-chat is not
     ("that didn't work", follow_up, True),
@@ -224,7 +347,54 @@ CASES = [
     ("what about android", follow_up, True),
     ("where is that", follow_up, True),
     ("ok what next", follow_up, True),
+    ("does it work for iphone?", follow_up_keeps_wifi, True),
+    ("iphone", follow_up_keeps_wifi, True),
+    ("iphone", second_follow_up_keeps_wifi, True),
+    ("what about android", second_follow_up_keeps_wifi, True),
+    ("what about android", long_chat_keeps_wifi, True),
+    ("i am hungry", follow_up_keeps_wifi, False),
     ("i am hungry", follow_up, False),
+    # Wi-Fi student and staff answers end with device tips; the guest answer does not
+    ("1", gets_device_tips, True),
+    ("2", gets_device_tips, True),
+    ("3", gets_device_tips, False),
+    ("iPhone", reconnect_device, "iPhone"),
+    ("my android", reconnect_device, "Android"),
+    ("on windows", reconnect_device, "Windows"),
+    ("mac", reconnect_device, "Mac"),
+    ("how much does colour printing cost on a mac", reconnect_device, None),
+    # backtracking: correct a choice in your own words, from any earlier menu
+    ("oops sorry student", correct_after_staff_answer, router.SUBMENU + "printing_leddy"),
+    ("actually i'm a student", correct_after_staff_answer, router.SUBMENU + "printing_leddy"),
+    ("I meant the law library", correct_after_staff_answer, router.CLARIFY_MENUS["printing"][1][1][1]),
+    ("oops student", correct_on_staff_menu, router.SUBMENU + "printing_leddy"),
+    ("sorry i'm a student", correct_after_wifi_answer, 1),
+    ("oh wait guest", correct_after_wifi_answer, 3),
+    ("how do i print my thesis double sided at the library please", correct_after_staff_answer, None),
+    ("i am hungry", correct_after_staff_answer, None),
+    # "back" goes one level up; after an answer it shows the menu that led to it
+    ("back", nav_on_staff_menu, "printing"),
+    ("go back", nav_on_staff_menu, "printing"),
+    ("back", nav_after_staff_answer, "printing_staff"),
+    ("back", nav_on_mfa_menu, "account"),
+    ("back", nav_on_start_menu, "start"),
+    ("back", nav_new_chat, "start"),
+    ("start over", nav_on_staff_menu, "start"),
+    ("main menu", nav_after_staff_answer, "start"),
+    ("menu", nav_new_chat, "start"),
+    ("go to the library", nav_on_staff_menu, None),
+    ("my printer is back online", nav_on_staff_menu, None),
+    # the start menu lists all five topics
+    ("5", pick_on_start_menu, router.SUBMENU + "uwinsite"),
+    ("4", pick_on_start_menu, router.SUBMENU + "account"),
+    # a device on its own gets a question back, not "outside my topics"
+    ("iPhone", device_only, True),
+    ("my laptop", device_only, True),
+    ("i am using an android", device_only, True),
+    ("my iphone is broken and wont turn on", device_only, False),
+    ("hungry", device_only, False),
+    ("how do i get my unofficial transcript", topic, True),
+    ("what is my gpa", topic, True),
     ("who won the game", follow_up, False),
     ("what time is it", follow_up, False),
     ("tell me a joke", follow_up, False),

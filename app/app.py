@@ -2,13 +2,14 @@
 # Then open http://127.0.0.1:5000
 import os
 import sys
+import threading
 import time
 
 import requests
 from flask import Flask, jsonify, request, send_from_directory
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import config
+from common import config, ollama_client
 from app import pipeline
 
 app = Flask(__name__, static_folder="static")
@@ -60,4 +61,11 @@ def chat():
 
 if __name__ == "__main__":
     print("Using model:", config.CHAT_MODEL)
+    try:
+        ollama_client.warm_up(config.CHAT_MODEL)
+        print("Models loaded. Preparing the menu answers in the background ...")
+        threading.Thread(target=lambda: print(pipeline.prepare_menu_answers(), "menu answers ready."),
+                         daemon=True).start()
+    except requests.exceptions.RequestException:
+        print("Could not reach Ollama yet; the first question will load the models.")
     app.run(host="127.0.0.1", port=5000, debug=False, threaded=True)

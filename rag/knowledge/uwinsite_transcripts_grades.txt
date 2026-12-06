@@ -1,0 +1,40 @@
+# Transcripts and final grades in UWinsite Student
+Source: https://ask.uwindsor.ca/app/answers/detail/a_id/200/~/how-do-i-get-a-copy-of-my-academic-transcript
+
+## How to sign in to UWinsite Student
+1. In a web browser (Chrome works best), go to https://www.uwindsor.ca/uwinsitestudent
+2. Click the blue "SIGN IN TO UWINSITE STUDENT" button.
+3. Enter your UWinID@uwindsor.ca and click Next.
+4. Enter your UWin Account password and click Sign in.
+If you cannot sign in, check your password at https://account.uwindsor.ca/password/verify. If it is wrong, reset it at https://account.uwindsor.ca/password/reset.
+Former students who did not graduate can still sign in to get transcripts. If your UWin Account no longer works, have your Student Number and PIN ready and call the IT Service Desk at 519-253-3000 ext. 4440 to reactivate it (no PIN? call the Office of the Registrar at 519-253-3000 ext. 3315).
+
+## How to get an unofficial transcript (free)
+An unofficial transcript is free and you can print it or save it as a PDF yourself. You can only get one if you have no outstanding balance on your student account.
+1. Sign in to UWinsite Student.
+2. Click the Academic Records tile.
+3. In the left menu, select "View Unofficial Transcript".
+4. In the Report Type list, choose "UWindsor Unofficial Transcript" and click Submit.
+5. Download the transcript as a PDF or print it. Past requests are on the "View Requested Reports" tab.
+
+## How to order an official transcript
+An official transcript has the university seal and is sent directly to another school or organization (or given to you in a sealed envelope). There is a fee (see https://www.uwindsor.ca/registrar/2879/registrarial-service-fees). It cannot be ordered while you have an outstanding balance, and it is printed in English only.
+1. Sign in to UWinsite Student and click the Academic Records tile.
+2. In the left menu, select "Request Official Transcript".
+3. Choose when to process it: Immediate Processing (about one business day), Grade Posting (after this term's grades are posted) or Degree Confer (after your degree is conferred).
+4. Choose where it goes: Pickup from the Registrar's Office, Send in Email (only directly to a school or organization, never to your own email), or Send to an address. Order up to five copies, then click Submit.
+5. Write down the Transcript Report Number, click "Pay Transcript Request Fees" and pay online (Interac or credit card) or charge it to your student account.
+To check a request: Academic Records, Request Official Transcript, "View All Requests" tab. Mailed transcripts usually go out the next business day (up to seven business days in busy periods); courier costs extra.
+Questions about a transcript you already paid for: email Transcripts@uwindsor.ca. More information: https://www.uwindsor.ca/registrar/711/transcripts
+
+## How to see your final grades
+Your official final grades are in UWinsite Student, not Brightspace (Brightspace shows the marks your instructor posts during the course). Grade reports are not mailed.
+1. Sign in to UWinsite Student.
+2. Click the Academic Records tile.
+3. Click View Grades in the left menu and choose the term.
+The page shows each course's grade, your term and cumulative GPA, and your academic standing. To see your program requirements and averages, use the Academic Progress tile instead.
+If you cannot sign in to see your grades, check your password at https://account.uwindsor.ca/password/verify and reset it at https://account.uwindsor.ca/password/reset if it is wrong.
+
+## When final grades are posted, and grade appeals
+Final grades appear after your instructor submits them and the Dean approves them. All grades should be posted by: January 17 (Fall term), May 22 (Winter term), August 1 (Intersession) and September 13 (Summer term).
+You can appeal a grade up to three weeks after grades are deemed official, through UWinsite Student. Dates and details: https://www.uwindsor.ca/registrar/534/grade-processing

@@ -37,7 +37,7 @@
     <summary>About: what this assistant can do</summary>
     <p><b>It can help with:</b> <span id="topicList"></span>.</p>
     <p><b>It cannot help with:</b> Tier 2 problems (broken laptops, hardware repairs, network outages), creating tickets, or anything that is not IT.</p>
-    <p><b>Your chat</b> is saved only in this browser for 24 hours. Use "Clear chat" to delete it or "Download chat" to keep a copy.</p>
+    <p><b>Your chat</b> stays when you refresh the page and is deleted when you close the tab. Use "Clear chat" to delete it now or "Download chat" to keep a copy.</p>
     <p><b>Coming later:</b> more topics and handing over to a human agent.</p>
   </details>
 
@@ -59,18 +59,20 @@
   var chat = document.getElementById("chat");
   var box = document.getElementById("box");
   var sendBtn = document.getElementById("send");
-  var messages = [];   // [{role, content}] - the conversation, also saved in localStorage
+  var messages = [];   // [{role, content}] - the conversation, kept in sessionStorage (until the tab is closed)
 
   function saveChat() {
-    localStorage.setItem(STORE_KEY, JSON.stringify({ saved: Date.now(), messages: messages }));
+    sessionStorage.setItem(STORE_KEY, JSON.stringify({ saved: Date.now(), messages: messages }));
   }
 
+  localStorage.removeItem(STORE_KEY);   // chats saved by the old 24-hour version of this page
+
   function loadChat() {
-    var raw = localStorage.getItem(STORE_KEY);
+    var raw = sessionStorage.getItem(STORE_KEY);
     if (!raw) return [];
     var data = JSON.parse(raw);
     if (Date.now() - data.saved > KEEP_HOURS * 3600 * 1000) {
-      localStorage.removeItem(STORE_KEY);
+      sessionStorage.removeItem(STORE_KEY);
       return [];
     }
     return data.messages || [];
@@ -181,7 +183,7 @@
   box.addEventListener("keydown", function (e) { if (e.key === "Enter") send(); });
   document.getElementById("clear").onclick = function () {
     messages = [];
-    localStorage.removeItem(STORE_KEY);
+    sessionStorage.removeItem(STORE_KEY);
     chat.innerHTML = "";
     greet();
   };

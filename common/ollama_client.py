@@ -21,7 +21,8 @@ def model_exists(name):
 def embed(texts):
     """Turn a list of texts into a list of vectors."""
     r = requests.post(config.OLLAMA_URL + "/api/embed",
-                      json={"model": config.EMBED_MODEL, "input": texts}, timeout=120)
+                      json={"model": config.EMBED_MODEL, "input": texts, "keep_alive": config.KEEP_ALIVE},
+                      timeout=120)
     r.raise_for_status()
     return r.json()["embeddings"]
 
@@ -38,11 +39,12 @@ def chat(model, messages, schema=None, temperature=None):
         "model": model,
         "messages": messages,
         "stream": False,
-        "options": {"temperature": temperature, "num_ctx": config.NUM_CTX},
+        "keep_alive": config.KEEP_ALIVE,
+        "options": {"temperature": temperature, "num_ctx": config.NUM_CTX, "num_predict": config.NUM_PREDICT},
     }
     if schema is not None:
         payload["format"] = schema
-    r = requests.post(config.OLLAMA_URL + "/api/chat", json=payload, timeout=300)
+    r = requests.post(config.OLLAMA_URL + "/api/chat", json=payload, timeout=config.CHAT_TIMEOUT)
     r.raise_for_status()
     data = r.json()
     stats = {
@@ -60,3 +62,10 @@ def chat_json(model, messages, schema, temperature=None):
         return json.loads(text), stats
     except json.JSONDecodeError:
         return None, stats
+
+
+def warm_up(model):
+    """Load the chat and embedding models now, so the first question does not wait for them to load."""
+    requests.post(config.OLLAMA_URL + "/api/chat", timeout=300,
+                  json={"model": model, "messages": [], "keep_alive": config.KEEP_ALIVE})
+    embed(["warm up"])
