@@ -1,6 +1,6 @@
 # IT Help Desk Bot (Tier 1) - local RAG chatbot
 
-A local chatbot for common Tier 1 IT questions: printing, Wi-Fi, Brightspace, account sign-in and password.
+A local chatbot for common Tier 1 IT questions: printing, Wi-Fi, Brightspace, account sign-in and password, and transcripts and grades (UWinsite Student).
 Runs fully on your computer with Ollama. No external APIs, no paid services.
 
 ## Quick start

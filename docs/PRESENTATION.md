@@ -1,6 +1,6 @@
 # Presentation outline (10 minutes, Mon Dec 7, screenshots only)
 
-1. Title, team, one sentence: a Tier 1 IT bot for four topics.
+1. Title, team, one sentence: a Tier 1 IT bot for five topics.
 2. Website: About section, topic buttons, an answer with source links.
 3. Knowledge base: articles per topic; hybrid search finding an exact name.
 4. Guardrails: threshold table; an out-of-scope question refused.

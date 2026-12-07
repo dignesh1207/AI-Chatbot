@@ -61,7 +61,7 @@ def make_chunks(filename, title, source, paragraphs):
     return result
 
 
-TOPIC_PREFIXES = ("printing_", "wifi_", "brightspace_", "account_")
+TOPIC_PREFIXES = ("printing_", "wifi_", "brightspace_", "account_", "uwinsite_")
 
 
 def check_article(name, title, source, paragraphs):

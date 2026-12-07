@@ -13,3 +13,7 @@ eval/blind_key.csv
 adapters/
 fused_model/
 Modelfile.local
+eval/param_results.csv
+*.aux
+*.log
+*.out
