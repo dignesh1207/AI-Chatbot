@@ -152,9 +152,12 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
     if reply is None:                                 # 2. router: fixed replies, no model
         for text, follow_up in ((router.navigation_reply(question, history), router.MENU_FOLLOW_UP),  # back / menu
                                 (router.history_reply(question), prompt.DEFAULT_FOLLOW_UP),
+                                (router.short_reply(question), ""),          # "no" / "yes" on their own
                                 (router.small_talk_reply(question), prompt.DEFAULT_FOLLOW_UP),
                                 (router.clarify_reply(question), router.MENU_FOLLOW_UP)):
             if text:
+                if router.reply_menu(text):           # the greeting and "yes" show the start menu: show pills
+                    follow_up = router.MENU_FOLLOW_UP
                 reply = fixed("small_talk", text, follow_up)
                 break
     if reply is not None:
