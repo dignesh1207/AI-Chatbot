@@ -218,7 +218,7 @@ CLARIFY_MENUS = {
 START_TOPICS = [("Printing", "printing"), ("Wi-Fi", "wifi"), ("Brightspace", "brightspace"),
                 ("Account sign-in and password (including MFA)", "account"),
                 ("Transcripts and grades (UWinsite Student)", "uwinsite")]
-CLARIFY_MENUS["start"] = ("anything on this list", [(shown, SUBMENU + key, None) for shown, key in START_TOPICS],
+CLARIFY_MENUS["start"] = ("Sure, here are all the topics.", [(shown, SUBMENU + key, None) for shown, key in START_TOPICS],
                           "What do you need help with?")
 
 # The menu one level up from each menu, for "back": a submenu's parent is the menu with the option
@@ -275,17 +275,22 @@ def device_after_tips(message, history):
 MENU_FOLLOW_UP = ("Reply with the number of your choice, type \"back\" to go back, "
                   "or describe your problem in your own words.")
 
+def _menu_body(intro, options, question="Which of these fits best?"):
+    """The question and the numbered options. This part identifies a menu (see reply_menu)."""
+    return question + "\n" + "\n".join(str(i) + ". " + shown for i, (shown, _, _) in enumerate(options, start=1))
+
+
 def _menu_text(intro, options, question="Which of these fits best?"):
     opening = intro if intro.endswith(".") else "Sure, I can help with " + intro + "."
-    return (opening + " " + question + "\n"
-            + "\n".join(str(i) + ". " + shown for i, (shown, _, _) in enumerate(options, start=1)))
+    return opening + " " + _menu_body(intro, options, question)
 
 
 CLARIFY_REPLIES = {topic: _menu_text(*menu) for topic, menu in CLARIFY_MENUS.items()}
 
 # A greeting or "yes" shows the start menu under its first line; reply_menu() still finds the menu.
-SMALL_TALK_REPLIES["greeting"] = "Hi! I'm the IT Help Desk assistant. " + CLARIFY_REPLIES["start"]
-YES_REPLY = "Sure! What else can I help you with? " + CLARIFY_REPLIES["start"]
+MENU_BODIES = {topic: _menu_body(*menu) for topic, menu in CLARIFY_MENUS.items()}
+SMALL_TALK_REPLIES["greeting"] = "Hi! I'm the IT Help Desk assistant. " + MENU_BODIES["start"]
+YES_REPLY = "Sure! " + MENU_BODIES["start"]
 
 # A short "no" or "yes" on its own, after an answer (whole message only: "no internet" is a real question).
 # "ni", "noo" and "nop" are typos of "no".
@@ -307,9 +312,11 @@ def short_reply(message):
 
 
 def reply_menu(content):
-    """The menu a bot message shows, or None. The menu can come after a first line ("Hi! I'm ...")."""
+    """The menu a bot message shows, or None. It is found by its question and options at the end of the
+    message, so the greeting ("Hi! I'm ... What do you need help with? 1. Printing ...") counts as the start menu."""
     content = str(content)
-    return next((t for t, reply in CLARIFY_REPLIES.items() if content.endswith(reply)), None)
+    found = [t for t, body in MENU_BODIES.items() if content.endswith(body)]
+    return max(found, key=lambda t: len(MENU_BODIES[t])) if found else None
 
 # Ways to answer a menu by position: "2", "2.", "option 2", "the second one", "number two"
 CHOICE_WORDS = {"1": 0, "one": 0, "first": 0, "2": 1, "two": 1, "second": 1, "3": 2, "three": 2, "third": 2,
