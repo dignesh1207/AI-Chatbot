@@ -265,7 +265,8 @@ def answer(question, history=None, model=None, temperature=None, plain=False):
     }
     extra = router.OPTION_EXTRAS.get(question)       # e.g. device tips under the Wi-Fi menu answers
     if extra and not failed:
-        reply["answer"] = text + "\n\n" + extra[0]
+        if extra[0]:                                 # some options add only a follow-up line
+            reply["answer"] = text + "\n\n" + extra[0]
         reply["follow_up"] = extra[1]
     if cache_key and not failed:
         menu_answers[cache_key] = {k: v for k, v in reply.items() if k != "stats"}

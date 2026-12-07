@@ -131,6 +131,24 @@ CLARIFY_MENUS = {
          "How do I print from a public workstation at Leddy Library? Give me the steps.",
          ["printing_instruction"]),
     ], "How do you want to print?"),
+    # "printing error", "printer not working": first where, then that place's troubleshooting
+    # (an intro ending with "." is used as the whole opening sentence, see _menu_text)
+    "printing_trouble": ("Sorry you're having trouble printing.", [
+        ("Leddy Library (students and the public)",
+         "Printing at Leddy Library is not working: my print job did not come out, I was charged but nothing "
+         "printed, or the printout has wrong characters. What should I check (paper size, money on my UWinCARD), "
+         "and where do I get help?",
+         ["printing_instruction"]),
+        ("Law Library",
+         "Printing at the Law Library is not working: I get an error or my print job did not come out. "
+         "What should I check, and who do I contact?",
+         ["printing_law_library"]),
+        ("A department Xerox printer (faculty and staff)",
+         "I am faculty or staff and printing to my department Xerox printer is not working. Give me the fix for "
+         "each of these, one line each: a \"printing denied\" email, the printer is missing from my list, "
+         "the printer is greyed out, my job will not release, my job is \"held for resources\" (the driver is set to A4 instead of Letter).",
+         ["printing_staff_papercut"]),
+    ], "Where are you printing?"),
     "wifi": ("Wi-Fi", [
         # students, faculty/staff and guests each connect differently (see wifi_connect and wifi_guest)
         ("Student (eduroam, or uwinreslife in residence)",
@@ -223,6 +241,13 @@ WIFI_DEVICE_TIPS = ("Device tips:\n"
 WIFI_DEVICE_FOLLOW_UP = "Still not connecting? Tell me your device (iPhone, Android, Windows or Mac)."
 OPTION_EXTRAS = {query: (WIFI_DEVICE_TIPS, WIFI_DEVICE_FOLLOW_UP)
                  for _, query, files in CLARIFY_MENUS["wifi"][1] if files == ["wifi_connect"]}
+PRINT_TROUBLE_FOLLOW_UP = ("Still not working? Tell me the exact error message, or contact the IT Service Desk "
+                           "at 519-253-3000 ext. 4440.")
+STAFF_PRINT_TICKET = ("Still stuck? Open a ticket: "
+                      "https://uwindsor.teamdynamix.com/TDClient/1975/Portal/Requests/ServiceDet?ID=12456")
+OPTION_EXTRAS.update({query: (STAFF_PRINT_TICKET if files == ["printing_staff_papercut"] else "",
+                              PRINT_TROUBLE_FOLLOW_UP)
+                      for _, query, files in CLARIFY_MENUS["printing_trouble"][1]})
 
 # After the device tips, "iPhone" means "it still doesn't connect on my iPhone": answer with that device's
 # forget-and-reconnect steps from wifi_connect.
@@ -251,7 +276,8 @@ MENU_FOLLOW_UP = ("Reply with the number of your choice, type \"back\" to go bac
                   "or describe your problem in your own words.")
 
 def _menu_text(intro, options, question="Which of these fits best?"):
-    return ("Sure, I can help with " + intro + ". " + question + "\n"
+    opening = intro if intro.endswith(".") else "Sure, I can help with " + intro + "."
+    return (opening + " " + question + "\n"
             + "\n".join(str(i) + ". " + shown for i, (shown, _, _) in enumerate(options, start=1)))
 
 
@@ -305,14 +331,27 @@ def _same_word(w):
 CLARIFY_GENERIC = {"how", "do", "does", "to", "connect", "connecting", "join", "use", "get", "university",
                    "campus", "uwindsor", "school", "on", "the", "can", "what", "where", "set", "up", "setup"}
 
+# Words that say something is wrong but not what ("printing error", "printer not working", "can't print").
+# With only a topic and these words, the user is asked where/what first (printing -> printing_trouble).
+PROBLEM_WORDS = {"error", "errors", "problem", "problems", "issue", "issues", "trouble", "not", "working",
+                 "work", "works", "broken", "fail", "fails", "failed", "failing", "failure", "can't", "cant",
+                 "cannot", "won't", "wont", "doesn't", "doesnt", "isn't", "isnt", "stopped", "job", "jobs"}
+TROUBLE_MENUS = {"printing": "printing_trouble", "wifi": "wifi"}   # Wi-Fi: its normal menu asks who you are
+
 
 def clarify_reply(message):
     """A message that names only a topic ("I need help with printing", "how do I print") gets one question
-    with options."""
+    with options.
+    Printing or Wi-Fi with only vague problem words ("printing error", "wifi not working") gets that topic's
+    troubleshooting menu (TROUBLE_MENUS). For other topics those words still count as details
+    ("I can't sign in" goes to the search)."""
     all_words = words_of(message)
+    problem = any(w in PROBLEM_WORDS for w in all_words)
     # "student" is skipped only for the topic button "Transcripts and grades (UWinsite Student)"
     words = [w for w in all_words if w not in CLARIFY_FILLER and w not in CLARIFY_GENERIC
              and not (w == "student" and "uwinsite" in all_words)]
+    vague = [w for w in words if w in PROBLEM_WORDS]
+    words = [w for w in words if w not in PROBLEM_WORDS]
     if not words or len(words) > 4:
         return None
     topics = set()
@@ -324,9 +363,12 @@ def clarify_reply(message):
         if topic is None:          # a word that is not a topic word = the user gave details
             return None
         topics.add(topic)
-    if len(topics) == 1:           # two topics at once ("printing and wifi"): let the model handle it
-        return CLARIFY_REPLIES[topics.pop()]
-    return None
+    if len(topics) != 1:           # two topics at once ("printing and wifi"): let the model handle it
+        return None
+    topic = topics.pop()
+    if vague and topic not in TROUBLE_MENUS:
+        return None
+    return CLARIFY_REPLIES[TROUBLE_MENUS[topic] if problem and topic in TROUBLE_MENUS else topic]
 
 
 def menus_shown(history):
