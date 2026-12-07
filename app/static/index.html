@@ -206,6 +206,7 @@
   var STORE_KEY = "helpdesk_chat";
   var KEEP_HOURS = 24;
   var HISTORY_SENT = 6;
+  var REPLY_DELAY_MS = 1000;   // shortest time the typing dots stay up before a reply shows
   var MENU_HINT = "Reply with the number";   // a reply whose follow_up starts with this is a menu
   var chat = document.getElementById("chat");
   var box = document.getElementById("box");
@@ -373,6 +374,8 @@
     waiting = true; updateSend();
     addBubble("user", text);
     var bubble = showTyping();
+    // keep the typing dots up for at least 1 second so instant answers don't feel abrupt
+    var minWait = new Promise(function (r) { setTimeout(r, REPLY_DELAY_MS); });
     var reply;
     try {
       var res = await fetch("/chat", {
@@ -388,6 +391,7 @@
       reply = { kind: "error", answer: "Could not reach the server.", references: [], follow_up: "" };
       checkHealth();
     }
+    await minWait;
     showReply(bubble, reply);
     if (reply.kind !== "error" && reply.kind !== "safety") {   // a pasted password is never saved
       messages.push({ role: "user", content: text });
