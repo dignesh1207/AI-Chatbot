@@ -39,18 +39,22 @@ GOODBYES = ["goodbye", "see you", "bye"]
 SMALL_TALK_FILLER = {"there", "so", "much", "a", "lot", "again", "very", "all", "for", "the", "your",
                      "help", "now", "later", "soon", "everyone"}
 
+# Words of a general request for help that names no topic ("I need help", "can you help me", "I have a question")
+HELP_REQUEST_WORDS = {"i", "need", "help", "can", "could", "you", "me", "have", "a", "an", "it", "question",
+                      "please", "some", "with"}
+
+# The greeting shows the start menu, so it is set below, after the menus are built.
 SMALL_TALK_REPLIES = {
-    "greeting": "Hi! I'm the IT Help Desk assistant. What IT question can I help you with? "
-                "I can help with " + ", ".join(config.TOPICS).lower() + ".",
     "thanks": "You're welcome! Let me know if you have any other IT questions.",
     "bye": "Goodbye! Come back any time you need IT help.",
 }
 
 
 def small_talk_reply(message):
-    """Short greetings, thanks or goodbyes ("hi", "thanks!", "bye") get a friendly fixed reply."""
+    """Short greetings, thanks or goodbyes ("hi", "thanks!", "bye") get a friendly fixed reply.
+    A greeting or a general request for help ("hi I need help", "can you help me") gets the start menu."""
     words = words_of(message)
-    if not words or len(words) > 4:
+    if not words or len(words) > 6:
         return None
     text = " " + " ".join(words) + " "
     found = None
@@ -60,11 +64,15 @@ def small_talk_reply(message):
             if " " + phrase + " " in text:
                 text = text.replace(" " + phrase + " ", " ")
                 found = found or kind
-    if found is None:
-        return None
+    rest = text.split()
     # anything left over must be filler, otherwise it is a real question ("thanks, how do I print?")
-    if all(w in SMALL_TALK_FILLER for w in text.split()):
-        return SMALL_TALK_REPLIES[found]
+    if found in ("bye", "thanks"):
+        if len(words) <= 4 and all(w in SMALL_TALK_FILLER for w in rest):
+            return SMALL_TALK_REPLIES[found]
+        return None
+    if (found or {"help", "question"} & set(rest)) and all(w in SMALL_TALK_FILLER or w in HELP_REQUEST_WORDS
+                                                           for w in rest):
+        return SMALL_TALK_REPLIES["greeting"]
     return None
 
 
@@ -249,6 +257,34 @@ def _menu_text(intro, options, question="Which of these fits best?"):
 
 CLARIFY_REPLIES = {topic: _menu_text(*menu) for topic, menu in CLARIFY_MENUS.items()}
 
+# A greeting or "yes" shows the start menu under its first line; reply_menu() still finds the menu.
+SMALL_TALK_REPLIES["greeting"] = "Hi! I'm the IT Help Desk assistant. " + CLARIFY_REPLIES["start"]
+YES_REPLY = "Sure! What else can I help you with? " + CLARIFY_REPLIES["start"]
+
+# A short "no" or "yes" on its own, after an answer (whole message only: "no internet" is a real question).
+# "ni", "noo" and "nop" are typos of "no".
+CLOSING_PHRASES = {"no", "nope", "nah", "no thanks", "no thank you", "nothing", "nothing else", "that's all",
+                   "thats all", "i'm good", "im good", "all good", "ni", "noo", "nop"}
+YES_PHRASES = {"yes", "yeah", "yep", "sure", "ok", "okay"}
+CLOSING_REPLY = ("Okay! If your problem still isn't solved, tell me what happens (for example the error message), "
+                 "or contact the IT Service Desk at 519-253-3000 ext. 4440. Otherwise, glad I could help!")
+
+
+def short_reply(message):
+    """ "no" / "that's all" -> the closing reply; "yes" / "ok" -> the start menu. None for anything longer."""
+    text = " ".join(words_of(message))
+    if text in CLOSING_PHRASES:
+        return CLOSING_REPLY
+    if text in YES_PHRASES:
+        return YES_REPLY
+    return None
+
+
+def reply_menu(content):
+    """The menu a bot message shows, or None. The menu can come after a first line ("Hi! I'm ...")."""
+    content = str(content)
+    return next((t for t, reply in CLARIFY_REPLIES.items() if content.endswith(reply)), None)
+
 # Ways to answer a menu by position: "2", "2.", "option 2", "the second one", "number two"
 CHOICE_WORDS = {"1": 0, "one": 0, "first": 0, "2": 1, "two": 1, "second": 1, "3": 2, "three": 2, "third": 2,
                 "4": 3, "four": 3, "fourth": 3, "5": 4, "five": 4, "fifth": 4}
@@ -264,10 +300,19 @@ def _same_word(w):
     return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
 
 
+# General words of a question that still names no detail ("how do I connect to the university wifi").
+# Only used here: a group (student, staff, guest), a network (eduroam) or a device still counts as a detail.
+CLARIFY_GENERIC = {"how", "do", "does", "to", "connect", "connecting", "join", "use", "get", "university",
+                   "campus", "uwindsor", "school", "on", "the", "can", "what", "where", "set", "up", "setup"}
+
+
 def clarify_reply(message):
-    """A message that names only a topic ("I need help with printing") gets one question with options."""
-    # "student" is skipped too, so the topic button "Transcripts and grades (UWinsite Student)" opens its menu
-    words = [w for w in words_of(message) if w not in CLARIFY_FILLER and w != "student"]
+    """A message that names only a topic ("I need help with printing", "how do I print") gets one question
+    with options."""
+    all_words = words_of(message)
+    # "student" is skipped only for the topic button "Transcripts and grades (UWinsite Student)"
+    words = [w for w in all_words if w not in CLARIFY_FILLER and w not in CLARIFY_GENERIC
+             and not (w == "student" and "uwinsite" in all_words)]
     if not words or len(words) > 4:
         return None
     topics = set()
@@ -289,7 +334,7 @@ def menus_shown(history):
     shown = []
     for turn in history or []:
         if isinstance(turn, dict) and turn.get("role") == "assistant":
-            topic = next((t for t, reply in CLARIFY_REPLIES.items() if reply == str(turn.get("content", ""))), None)
+            topic = reply_menu(turn.get("content", ""))
             if topic:
                 shown.append(topic)
     return shown
@@ -299,7 +344,7 @@ def last_reply_menu(history):
     """The menu the bot's last message showed, or None if its last message was not a menu."""
     for turn in reversed(history or []):
         if isinstance(turn, dict) and turn.get("role") == "assistant":
-            return next((t for t, reply in CLARIFY_REPLIES.items() if reply == str(turn.get("content", ""))), None)
+            return reply_menu(turn.get("content", ""))
     return None
 
 

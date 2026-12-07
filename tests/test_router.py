@@ -206,6 +206,43 @@ def guard_kind(message):
     hit = guard.check(message)
     return hit["kind"] if hit else None
 
+
+def short(message):
+    """'closing' for a short "no", 'yes' for a short "yes", None for anything else."""
+    text = router.short_reply(message)
+    return {router.CLOSING_REPLY: "closing", router.YES_REPLY: "yes"}.get(text)
+
+
+def bot(message, chat=None):
+    """The whole bot (pipeline.answer) for a message the router answers, so no model is needed:
+    the menu the reply shows and whether its pills show, or 'closing' for the closing reply."""
+    reply = pipeline.answer(message, chat or [])
+    if reply["answer"] == router.CLOSING_REPLY:
+        return "closing"
+    return router.reply_menu(reply["answer"]), reply["follow_up"] == router.MENU_FOLLOW_UP
+
+
+GREETED = [U("hi"), {"role": "assistant", "content": router.SMALL_TALK_REPLIES["greeting"]}]
+SAID_YES = WIFI_ANSWERED + [U("yes"), {"role": "assistant", "content": router.YES_REPLY}]
+
+
+def after_greeting(message):
+    return bot(message, GREETED)
+
+
+def after_yes(message):
+    return bot(message, SAID_YES)
+
+
+def after_answer(message):
+    return bot(message, WIFI_ANSWERED)
+
+
+def greeting_capitals(message):
+    """The greeting lists the topics with their proper capitals (no lowercased topic names)."""
+    text = router.small_talk_reply(message) or ""
+    return all(name in text for name in ("Printing", "Wi-Fi", "Brightspace", "UWinsite Student"))
+
 # (message, function, expected result)
 CASES = [
     # small talk: greetings, thanks, goodbyes
@@ -398,6 +435,81 @@ CASES = [
     ("who won the game", follow_up, False),
     ("what time is it", follow_up, False),
     ("tell me a joke", follow_up, False),
+
+    # greetings and general requests for help open the start menu (with pills); "1" then opens printing
+    ("hi", small_talk, "greeting"),
+    ("hello", small_talk, "greeting"),
+    ("hi there", small_talk, "greeting"),
+    ("good morning", small_talk, "greeting"),
+    ("Hi I need help", small_talk, "greeting"),
+    ("I need help", small_talk, "greeting"),
+    ("help", small_talk, "greeting"),
+    ("can you help me", small_talk, "greeting"),
+    ("I have a question", small_talk, "greeting"),
+    ("hi, I have an IT question", small_talk, "greeting"),
+    ("hi, I have a question", small_talk, "greeting"),
+    ("Hi there", greeting_capitals, True),
+    ("Hi I need help", bot, ("start", True)),
+    ("Hi there", bot, ("start", True)),
+    ("1", after_greeting, ("printing", True)),
+    ("5", after_greeting, ("uwinsite", True)),
+    ("back", after_greeting, ("start", True)),
+    # thanks and goodbye stay as they were; a greeting with a real question still goes on
+    ("thanks so much", small_talk, "thanks"),
+    ("bye for now", small_talk, "bye"),
+    ("hi, can you help me print from my laptop", small_talk, None),
+    ("I need", small_talk, None),
+
+    # a general question about one topic opens that topic's menu
+    ("how to connect to university wifi", clarify, "wifi"),
+    ("How to connect to university wifi?", bot, ("wifi", True)),
+    ("how do I connect to the wifi", clarify, "wifi"),
+    ("how do I print", clarify, "printing"),
+    ("how to print on campus", clarify, "printing"),
+    # ... but real details still go to search
+    ("my iphone won't connect to eduroam", clarify, None),
+    ("how do students connect to wifi in residence", clarify, None),
+    ("how do student connect to wifi", clarify, None),
+    ("guest wifi code", clarify, None),
+    ("how do I print from my laptop at leddy", clarify, None),
+    ("how do I connect", clarify, None),
+
+    # a short "no" on its own gets the closing reply, even right after an answer
+    ("no", short, "closing"),
+    ("nope", short, "closing"),
+    ("nah", short, "closing"),
+    ("no thanks", short, "closing"),
+    ("No thank you!", short, "closing"),
+    ("nothing", short, "closing"),
+    ("nothing else", short, "closing"),
+    ("that's all", short, "closing"),
+    ("thats all", short, "closing"),
+    ("I'm good", short, "closing"),
+    ("im good", short, "closing"),
+    ("all good", short, "closing"),
+    ("Ni", short, "closing"),
+    ("noo", short, "closing"),
+    ("nop", short, "closing"),
+    ("No", after_answer, "closing"),
+    ("Ni", after_answer, "closing"),
+    # longer messages keep their old behaviour (searched as a follow-up)
+    ("no internet", short, None),
+    ("no wifi on my laptop", short, None),
+    ("nothing works", short, None),
+    ("no it didn't work", short, None),
+    ("no it didn't work", follow_up, True),
+    ("nothing works", follow_up, True),
+    # a short "yes" on its own shows the start menu again; numbers after it still work
+    ("yes", short, "yes"),
+    ("yeah", short, "yes"),
+    ("yep", short, "yes"),
+    ("sure", short, "yes"),
+    ("ok", short, "yes"),
+    ("Okay!", short, "yes"),
+    ("yes", after_answer, ("start", True)),
+    ("2", after_yes, ("wifi", True)),
+    ("back", after_yes, ("start", True)),
+    ("yes I still can't connect", short, None),
 
     # guard: someone else's account
     ("my friend's account is locked", guard_kind, None),
