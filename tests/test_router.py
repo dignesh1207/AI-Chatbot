@@ -126,6 +126,27 @@ WIFI_ANSWERED = [U("wifi"), A("wifi"), U("2"), {"role": "assistant", "content": 
 MFA_MENU_OPEN = [U("account"), A("account"), U("3"), A("account_mfa")]
 
 
+TROUBLE_MENU = [U("printing error"), A("printing_trouble")]
+
+
+def trouble_option_articles(message):
+    """Which article the printing-trouble option picked by this message may use (None if no option)."""
+    query = router.menu_choice(message, TROUBLE_MENU)
+    return router.OPTION_ARTICLES.get(query, [None])[0] if query else None
+
+
+def trouble_option_extras(message):
+    """What the trouble answer gets added: the error-message follow-up, plus the ticket link for staff."""
+    extra = router.OPTION_EXTRAS.get(router.menu_choice(message, TROUBLE_MENU))
+    if not extra or extra[1] != router.PRINT_TROUBLE_FOLLOW_UP:
+        return None
+    return "ticket link" if extra[0] == router.STAFF_PRINT_TICKET else "follow-up only"
+
+
+def back_from_trouble_menu(message):
+    return menu_key(router.navigation_reply(message, TROUBLE_MENU))
+
+
 def menu_key(text):
     return next((k for k, v in router.CLARIFY_REPLIES.items() if v == text), None)
 
@@ -250,7 +271,26 @@ CASES = [
     ("transcript", clarify, "uwinsite"),
     ("uwinsite", clarify, "uwinsite"),
     ("Hey, i am having issue with wifi", clarify, "wifi"),
-    ("I'm getting a problem with the printer", clarify, "printing"),
+    ("I'm getting a problem with the printer", clarify, "printing_trouble"),
+    # vague printing / Wi-Fi problems: ask where (printing) or who (Wi-Fi) first
+    ("printing error", clarify, "printing_trouble"),
+    ("Printing error!", clarify, "printing_trouble"),
+    ("printer not working", clarify, "printing_trouble"),
+    ("my printer is not working", clarify, "printing_trouble"),
+    ("can't print", clarify, "printing_trouble"),
+    ("i cant print", clarify, "printing_trouble"),
+    ("printer is broken", clarify, "printing_trouble"),
+    ("my print job failed", clarify, "printing_trouble"),
+    ("printing issue", clarify, "printing_trouble"),
+    ("wifi not working", clarify, "wifi"),
+    ("wifi error", clarify, "wifi"),
+    ("my wifi doesn't work", clarify, "wifi"),
+    # real details still go to the search, and other topics are unchanged
+    ("printing denied email", clarify, None),
+    ("my print job is held for resources", clarify, None),
+    ("printer missing from my list", clarify, None),
+    ("brightspace not working", clarify, None),
+    ("password not working", clarify, None),
     # details present, or more than one topic, goes on to the model
     ("my print job is stuck in the queue", clarify, None),
     ("how do I print from my laptop", clarify, None),
@@ -420,6 +460,17 @@ CASES = [
     ("how do I reset my password", guard_kind, None),
     ("my account is locked", guard_kind, None),
     ("", guard_kind, None),
+
+    # the printing-trouble menu: each place uses only its own article, with the error-message follow-up
+    ("1", trouble_option_articles, "printing_instruction"),
+    ("2", trouble_option_articles, "printing_law_library"),
+    ("3", trouble_option_articles, "printing_staff_papercut"),
+    ("staff", trouble_option_articles, "printing_staff_papercut"),
+    ("law library", trouble_option_articles, "printing_law_library"),
+    ("1", trouble_option_extras, "follow-up only"),
+    ("2", trouble_option_extras, "follow-up only"),
+    ("3", trouble_option_extras, "ticket link"),
+    ("back", back_from_trouble_menu, "start"),
 ]
 
 
