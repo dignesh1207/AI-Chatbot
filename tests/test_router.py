@@ -147,6 +147,12 @@ def back_from_trouble_menu(message):
     return menu_key(router.navigation_reply(message, TROUBLE_MENU))
 
 
+def opening_lines(message):
+    """The first line of the fixed reply for "hi" / "yes" / "start over", to check it reads well."""
+    text = router.small_talk_reply(message) or router.short_reply(message) or router.navigation_reply(message, [])
+    return text.splitlines()[0] if text else None
+
+
 def menu_key(text):
     return next((k for k, v in router.CLARIFY_REPLIES.items() if v == text), None)
 
@@ -583,6 +589,11 @@ CASES = [
     ("2", trouble_option_extras, "follow-up only"),
     ("3", trouble_option_extras, "ticket link"),
     ("back", back_from_trouble_menu, "start"),
+
+    # the greeting, "yes" and the start menu read naturally (no "Sure, ... Sure, ...")
+    ("hi", opening_lines, "Hi! I'm the IT Help Desk assistant. What do you need help with?"),
+    ("yes", opening_lines, "Sure! What do you need help with?"),
+    ("start over", opening_lines, "Sure, here are all the topics. What do you need help with?"),
 ]
 
 
