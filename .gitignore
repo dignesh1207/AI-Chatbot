@@ -17,3 +17,8 @@ eval/param_results.csv
 *.aux
 *.log
 *.out
+
+# Report files (kept locally, not on GitHub)
+IT_Helpdesk_Bot_Report.pdf
+onepagereport.tex
+report/
